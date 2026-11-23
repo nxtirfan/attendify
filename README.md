@@ -37,13 +37,15 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Catatan: `php artisan migrate` saja belum membangun seluruh schema aplikasi; migration canonical sedang disiapkan (lihat `docs/audit/`).
+Catatan: struktur database dibangun sepenuhnya oleh migration kanonik di `database/migrations/`; panduan migrate, seed, dan backup ada di `docs/panduan/`.
 
 ## Struktur dokumentasi
 
-- `docs/audit/2026-11-12-audit-dan-rencana-aws.md`: audit repository dan rencana deployment AWS.
-- `docs/plan/2026-11-12-rencana-rebrand.md`: rencana rebranding dan alur kerja.
-- `docs/`: laporan lama, ERD, dan screenshot historis dari PresensiGPS.
+- `docs/laporan/`: laporan proyek Attendify versi terbaru (Kelompok 9).
+- `docs/arsip/`: laporan lama PresensiGPS, ERD, dan screenshot historis.
+- `docs/audit/`: audit repository, keamanan, dan rencana AWS.
+- `docs/plan/`: rencana rebranding dan checklist deployment.
+- `docs/panduan/`: panduan database, setup AWS, dan uji live.
 
 ## Tim
 
