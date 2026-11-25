@@ -77,4 +77,20 @@
 - **Public IP dilepas saat stop** → `APP_URL` di `.env` harus diperbarui jika instance
   dinyalakan lagi, lalu `php artisan config:cache`.
 - Sisa kredit Free Plan: **$100.00** (belum ada pengurangan terlihat).
-- Semua perubahan masih **lokal**; belum commit/push ke `main`.
+
+## Perbaikan UI/UX, Logo & Bug Cetak
+
+- **Redesign logo & ikon aplikasi**: logo vektor flat Navy (`#1E2A78`) + Turquoise (`#5AD8E6`)
+  dengan monogram abstrak A + pointer lokasi pada `logo-attendify-indigo.svg`,
+  `logo-attendify-white.svg`, dan `logo-attendify-icon.svg`, serta regenerasi `favicon.ico`,
+  `favicon.png`, dan seluruh ikon PWA `public/assets/img/icon/` (`72x72`–`512x512`).
+- **`presensi/izinsakit.blade.php` & `guru/izinsakit.blade.php`**: tombol approve diubah dari
+  `id="approve"` menjadi class `.approve` agar seluruh baris pengajuan dapat dibuka modalnya.
+- **`angkatan/index.blade.php`**: validasi `#frmAngkatan` diperbaiki ke `#angkatan_id` dan
+  `#nama_angkatan`.
+- **Cetak laporan/rekap (`presensi/*`, `guru/*`, `PresensiController`, `GuruController`)**:
+  validasi `nis` sebelum render laporan, guard `function_exists('selisih')`, perbaikan
+  mojibake judul (`—`), penghapusan `{{ $tahun }}` di baris No. HP, CSS `.badge` lokal dengan
+  `print-color-adjust: exact`, serta `@page { size: A4 landscape }` pada rekap.
+- **Aksesibilitas viewport (`auth/login.blade.php`, `layouts/presensi.blade.php`)**:
+  menghapus `maximum-scale=1` agar *pinch-to-zoom* aktif.

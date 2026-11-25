@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Attendify â€” Rekap Presensi Siswa</title>
+    <title>Attendify — Rekap Presensi Siswa</title>
 
     <!-- Normalize or reset CSS with your favorite library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
@@ -15,7 +15,7 @@
     <!-- Set also "landscape" if you need -->
     <style>
         @page {
-            size: A4
+            size: A4 landscape
         }
 
         #title {

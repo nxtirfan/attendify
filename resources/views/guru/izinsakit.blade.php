@@ -117,7 +117,7 @@
                                     </td>
                                     <td>
                                         @if ($d->status_approved == "pending")
-                                            <a href="#" class="btn btn-sm btn-primary" id="approve" id_izinsakit="{{ $d->izin_id }}">
+                                            <a href="#" class="btn btn-sm btn-primary approve" id_izinsakit="{{ $d->izin_id }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24"
                                                     height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -195,7 +195,7 @@
 @push('myscript')
 <script>
     $(function () {
-        $("#approve").click(function (e) {
+        $(".approve").click(function (e) {
             e.preventDefault();
             var id_izinsakit = $(this).attr('id_izinsakit');
             $("#id_izinsakit_form").val(id_izinsakit);

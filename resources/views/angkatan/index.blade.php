@@ -299,61 +299,27 @@
 
 
             $("#frmAngkatan").submit(function () {
-                var nis = $("#nis").val();
-                var nama_lengkap = $("frmAngkatan").find("#nama_lengkap").val();
-                var kelas = $("#kelas").val();
-                var no_hp = $("#no_hp").val();
-                var angkatan_id = $("frmAngkatan").find("#angkatan_id").val();
-                // var angkatan_id = $("#angkatan_id").val();
+                var angkatan_id = $("#frmAngkatan #angkatan_id").val();
+                var nama_angkatan = $("#frmAngkatan #nama_angkatan").val();
 
-                if (nis == "") {
+                if (angkatan_id == "") {
                     Swal.fire({
                         title: 'Warning!',
-                        text: 'NIS Harus Diisi !',
+                        text: 'Kode Angkatan Harus Diisi !',
                         icon: 'error',
                         confirmButtonText: 'Ok'
                     }).then((result) => {
-                        $("#nis").focus();
+                        $("#frmAngkatan #angkatan_id").focus();
                     });
                     return false;
-                } else if (nama_lengkap == "") {
+                } else if (nama_angkatan == "") {
                     Swal.fire({
                         title: 'Warning!',
-                        text: 'Nama Lengkap Harus Diisi !',
+                        text: 'Nama Angkatan Harus Diisi !',
                         icon: 'error',
                         confirmButtonText: 'Ok'
                     }).then((result) => {
-                        $("#nama_lengkap").focus();
-                    });
-                    return false;
-                } else if (kelas == "") {
-                    Swal.fire({
-                        title: 'Warning!',
-                        text: 'Kelas Harus Diisi !',
-                        icon: 'error',
-                        confirmButtonText: 'Ok'
-                    }).then((result) => {
-                        $("#kelas").focus();
-                    });
-                    return false;
-                } else if (no_hp == "") {
-                    Swal.fire({
-                        title: 'Warning!',
-                        text: 'No. HP Harus Diisi !',
-                        icon: 'error',
-                        confirmButtonText: 'Ok'
-                    }).then((result) => {
-                        $("#no_hp").focus();
-                    });
-                    return false;
-                } else if (angkatan_id == "") {
-                    Swal.fire({
-                        title: 'Warning!',
-                        text: 'Angkatan Harus Dipilih !',
-                        icon: 'error',
-                        confirmButtonText: 'Ok'
-                    }).then((result) => {
-                        $("#angkatan_id").focus();
+                        $("#frmAngkatan #nama_angkatan").focus();
                     });
                     return false;
                 }

@@ -401,6 +401,9 @@ class PresensiController extends Controller
         if ($bulan < 1 || $bulan > 12 || $tahun < 2000 || $tahun > 2100) {
             return Redirect::back()->with('error', 'Bulan atau tahun tidak valid');
         }
+        if (empty($nis)) {
+            return Redirect::back()->with('error', 'Siswa harus dipilih terlebih dahulu');
+        }
         $namabulan = [
             '',
             'Januari',
@@ -419,6 +422,9 @@ class PresensiController extends Controller
         $siswa = DB::table('siswa')->where('nis', $nis)
         ->join('angkatan', 'siswa.angkatan_id', '=', 'angkatan.angkatan_id')
         ->first();
+        if (!$siswa) {
+            return Redirect::back()->with('error', 'Data siswa tidak ditemukan');
+        }
         $presensi = DB::table('presensi')
             ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
             ->where('nis', $nis)

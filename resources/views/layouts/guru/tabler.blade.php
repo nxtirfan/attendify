@@ -14,6 +14,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <title>Attendify — Dashboard Guru</title>
+  <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-attendify-icon.svg') }}">
+  <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" sizes="192x192">
   <!-- CSS files -->
   <link href="{{ asset('tabler/dist/css/tabler.min.css?1674944402') }}" rel="stylesheet" />
   <link href="{{ asset('tabler/dist/css/tabler-flags.min.css?1674944402') }}" rel="stylesheet" />

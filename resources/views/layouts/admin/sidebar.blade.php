@@ -6,7 +6,7 @@
     </button>
     <h1 class="navbar-brand navbar-brand-autodark">
       <a href="/admin">
-        <img src="{{ asset('assets/img/logo-attendify-white.svg') }}" width="140" height="36" alt="Attendify"
+        <img src="{{ asset('assets/img/logo-attendify-white.svg') }}" width="112" height="36" alt="Attendify"
           class="navbar-brand-image">
       </a>
     </h1>

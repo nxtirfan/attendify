@@ -3,14 +3,15 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0D1442">
     <title>Attendify — Login</title>
     <meta name="description" content="Attendify: Sistem Presensi Berbasis GPS dan Selfie">
     <meta name="keywords" content="attendify, presensi gps, selfie, sekolah, pendidikan" />
-    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-attendify-icon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/img/icon/192x192.png') }}">
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">

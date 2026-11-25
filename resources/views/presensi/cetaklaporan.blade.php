@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Attendify â€” Laporan Presensi Siswa</title>
+    <title>Attendify — Laporan Presensi Siswa</title>
 
     <!-- Normalize or reset CSS with your favorite library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
@@ -56,6 +56,24 @@
             width: 40px;
             height: 30px;
         }
+
+        /* Tampilan cetak tidak memuat Bootstrap: badge di-style secara lokal */
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.2;
+            /* Pastikan latar badge ikut tercetak (Chrome/Edge default mematikan background) */
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .badge.bg-primary { background: #2E3AC7; color: #fff; }
+        .badge.bg-danger { background: #F7A8D8; color: #0D1442; }
+        .badge.bg-info { background: #5AD8E6; color: #0D1442; }
+        .badge.bg-warning { background: #FFC94D; color: #0D1442; }
+        .badge.bg-secondary { background: #E9ECF5; color: #1E2A78; }
     </style>
 </head>
 
@@ -64,20 +82,22 @@
 
 <body class="A4">
     @php
-        function selisih($jam_masuk, $jam_keluar)
-        {
-            list($h, $m, $s) = explode(":", $jam_masuk);
-            $dtAwal = mktime($h, $m, $s, "1", "1", "1");
-            list($h2, $m2, $s2) = explode(":", $jam_keluar);
-            $dtAkhir = mktime($h2, $m2, $s2, "1", "1", "1");
-            $dtSelisih = $dtAkhir - $dtAwal;
-            $totalmenit = $dtSelisih / 60;
-            $jam = floor($totalmenit / 60);
-            $menit = $totalmenit % 60;
-            if ($jam > 0) {
-                return $jam . ' jam ' . $menit . ' menit';
-            } else {
-                return $menit . ' menit';
+        if (!function_exists('selisih')) {
+            function selisih($jam_masuk, $jam_keluar)
+            {
+                list($h, $m, $s) = explode(":", $jam_masuk);
+                $dtAwal = mktime($h, $m, $s, "1", "1", "1");
+                list($h2, $m2, $s2) = explode(":", $jam_keluar);
+                $dtAkhir = mktime($h2, $m2, $s2, "1", "1", "1");
+                $dtSelisih = $dtAkhir - $dtAwal;
+                $totalmenit = $dtSelisih / 60;
+                $jam = floor($totalmenit / 60);
+                $menit = $totalmenit % 60;
+                if ($jam > 0) {
+                    return $jam . ' jam ' . $menit . ' menit';
+                } else {
+                    return $menit . ' menit';
+                }
             }
         }
     @endphp
@@ -138,7 +158,7 @@
             <tr>
                 <td>No. HP</td>
                 <td>:</td>
-                <td>{{ $siswa->no_hp }} {{ $tahun }}</td>
+                <td>{{ $siswa->no_hp }}</td>
             </tr>
         </table>
         <table class="tabelpresensi">
@@ -180,7 +200,7 @@
                     </td>
                     <td>
                         @if ($d->status == 'hadir')
-                            <span class="badge bg-primary" style="color: #2E3AC7; font-weight: bold;">Tepat Waktu</span>
+                            <span class="badge bg-primary" style="color: #fff; font-weight: bold;">Tepat Waktu</span>
                         @elseif ($d->jam_in >= '07:00' && $d->status == 'terlambat')
                             <span class="badge bg-danger">Terlambat {{ $jamterlambat}}</span>
                         @elseif ($d->status == 'izin')

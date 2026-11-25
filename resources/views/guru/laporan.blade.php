@@ -13,6 +13,9 @@
 
     <div class="page-body">
         <div class="container-xl">
+            @if (Session::get('error'))
+                <div class="alert alert-warning" role="alert">{{ Session::get('error') }}</div>
+            @endif
             <div class="row">
                 <div class="col-6">
                     <div class="card">
@@ -53,7 +56,7 @@
                                     <div class="col-12">
                                         <div class="form-group">
                                             <label class="form-label" for="nis">Pilih Siswa</label>
-                                            <select name="nis" id="nis" class="form-select">
+                                            <select name="nis" id="nis" class="form-select" required>
                                                 <option value="">Pilih Siswa</option>
                                                 @foreach ($siswa as $d)
                                                     <option value="{{ $d->nis }}">{{ $d->nama_lengkap }}</option>
