@@ -68,6 +68,10 @@
 - **Gambar 3.21 sudah di-capture ulang** dari build final di `https://attendify-app.xyz/admin`
   (address bar terlihat, nama `Admin Kelompok 9`, dan data skenario demo). Proofread PDF
   terakhir: 36 halaman, 42 gambar, tanpa halaman kosong.
+- **Fitur "Akses Demo" diaktifkan** dengan `DEMO_MODE=true` pada `.env` EC2 (dan `.env.example`).
+  Tombol Siswa/Guru/Admin di halaman login berfungsi; banner "Mode Demo Aktif" tampil setelah
+  login; jadwal `demo:reset` pukul 02:00 WIB aktif melalui Laravel Scheduler. QA: klik akses
+  demo Siswa → `/dashboard`, data 24023 masih "Belum Absen" ✅.
 
 ## Sudah selesai
 
