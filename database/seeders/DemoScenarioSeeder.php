@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\DB;
  */
 class DemoScenarioSeeder extends Seeder
 {
-    private const LOKASI = '-7.018907,110.359350';
+    private const LOKASI = '-7.015034174093186,110.38090512447532';
+    private const FOTO = 'demo-selfie.png'; // placeholder selfie hasil presensi live 24023
 
     public function run(): void
     {
@@ -82,8 +83,8 @@ class DemoScenarioSeeder extends Seeder
                 'jam_out' => $jamOut,
                 'lokasi_in' => $jamIn ? self::LOKASI : null,
                 'lokasi_out' => $jamOut ? self::LOKASI : null,
-                'foto_in' => null,
-                'foto_out' => null,
+                'foto_in' => $jamIn ? self::FOTO : null,
+                'foto_out' => $jamOut ? self::FOTO : null,
                 'status' => $status,
             ]
         );

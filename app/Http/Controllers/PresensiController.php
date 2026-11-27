@@ -31,6 +31,7 @@ class PresensiController extends Controller
     {
         $siswa_id = Auth::user()->siswa->siswa_id; // Ambil ID siswa dari user yang sedang login
         $nis = Auth::user()->siswa->nis; // Ambil NIS dari user yang sedang login
+        $nama = Auth::user()->siswa->nama_lengkap ?? $nis;
         $tgl_presensi = date('Y-m-d'); // Ambil tanggal saat ini
         $jam = date('H:i:s'); // Ambil jam saat ini
 
@@ -58,7 +59,7 @@ class PresensiController extends Controller
         $presensiHariIni = DB::table('presensi')->where('tgl_presensi', $tgl_presensi)->where('siswa_id', $siswa_id)->first();
         if ($presensiHariIni && !empty($presensiHariIni->jam_out)) {
             // Sudah presensi masuk dan pulang, tolak presensi berulang
-            echo "error|Mohon maaf, $nis, Anda sudah melakukan presensi masuk dan pulang hari ini|out";
+            echo "error|Presensi masuk dan pulang hari ini sudah tercatat untuk $nama.|out";
             return;
         }
         if ($presensiHariIni) {
@@ -94,7 +95,7 @@ class PresensiController extends Controller
 
         // Validasi jarak presensi
         if ($radius > $radiusMax) {
-            echo "error|Mohon maaf, $nis, jarak presensi Anda terlalu jauh dari sekolah. Jarak Anda saat ini $radius meter|radius"; // Jarak terlalu jauh
+            echo "error|Jarak Anda saat ini $radius meter, melebihi batas maksimal $radiusMax meter dari sekolah.|radius"; // Jarak terlalu jauh
         } else {
             // Jika jarak presensi valid, lanjutkan proses presensi
             if ($ket == "out") {
@@ -112,10 +113,10 @@ class PresensiController extends Controller
                     ->where('siswa_id', $siswa_id)
                     ->update($data_pulang);
                 if ($update) {
-                    echo "success|Terima kasih, $nis, telah presensi pulang|out"; // Berhasil update jam keluar
+                    echo "success|Terima kasih, $nama. Presensi pulang Anda berhasil dicatat.|out"; // Berhasil update jam keluar
                     Storage::put($file, $image_base64);
                 } else {
-                    echo "error|Mohon maaf, $nis, gagal presensi pulang. Silakan coba lagi|out"; // Gagal update jam keluar
+                    echo "error|Gagal menyimpan presensi pulang. Silakan coba lagi.|out"; // Gagal update jam keluar
                 }
             } else {
 
@@ -137,10 +138,10 @@ class PresensiController extends Controller
                     $simpan = false;
                 }
                 if ($simpan) {
-                    echo "success|Terima kasih, $nis, telah presensi masuk|in"; // Berhasil menyimpan data presensi
+                    echo "success|Terima kasih, $nama. Presensi masuk Anda berhasil dicatat.|in"; // Berhasil menyimpan data presensi
                     Storage::put($file, $image_base64);
                 } else {
-                    echo "error|Mohon maaf, $nis, gagal presensi masuk. Silakan coba lagi|in"; // Gagal menyimpan data presensi
+                    echo "error|Gagal menyimpan presensi masuk. Silakan coba lagi.|in"; // Gagal menyimpan data presensi
                 }
             }
         }

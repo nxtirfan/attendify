@@ -78,20 +78,20 @@
         </section>
     </div>
 
-    <dialog id="dialog-presensi-status" class="attendify-dialog" closedby="any" aria-labelledby="dialog-status-title">
-        <div class="attendify-dialog__head">
-            <h1 id="dialog-status-title" class="attendify-dialog__title">Status Presensi</h1>
-            <form method="dialog">
-                <button type="submit" value="close" class="attendify-dialog__close" autofocus aria-label="Tutup dialog">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 6L6 18" />
-                        <path d="M6 6l12 12" />
-                    </svg>
-                </button>
-            </form>
-        </div>
+    <dialog id="dialog-presensi-status" class="attendify-dialog attendify-dialog--status" tabindex="-1" closedby="any" aria-labelledby="dialog-status-title">
+        <form method="dialog" class="attendify-dialog__close-form">
+            <button type="submit" value="close" class="attendify-dialog__close" aria-label="Tutup dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6L6 18" />
+                    <path d="M6 6l12 12" />
+                </svg>
+            </button>
+        </form>
         <div class="attendify-dialog__body">
+            <div id="dialog-status-icon" class="attendify-dialog__status-icon" aria-hidden="true"></div>
+            <h2 id="dialog-status-title" class="attendify-dialog__status-title">Status Presensi</h2>
             <p id="dialog-status-message" class="attendify-dialog__message"></p>
+            <p id="dialog-status-hint" class="attendify-dialog__hint" hidden>Anda akan diarahkan ke beranda secara otomatis.</p>
             <div class="attendify-dialog__actions" id="dialog-status-actions"></div>
         </div>
     </dialog>
@@ -128,8 +128,10 @@
             const distanceBadge = document.getElementById('gps-distance-badge');
             const gpsDetailText = document.getElementById('gps-detail-text');
             const statusDialog = document.getElementById('dialog-presensi-status');
+            const statusIconEl = document.getElementById('dialog-status-icon');
             const statusTitleEl = document.getElementById('dialog-status-title');
             const statusMsgEl = document.getElementById('dialog-status-message');
+            const statusHintEl = document.getElementById('dialog-status-hint');
             const statusActionsEl = document.getElementById('dialog-status-actions');
 
             const soundIn = document.getElementById('notifikasi_in');
@@ -139,6 +141,8 @@
             let stream = null;
             let capturedImageData = '';
             let isSubmitting = false;
+            let presensiCompleted = false;
+            let redirectTimer = null;
             let map = null;
             let userMarker = null;
 
@@ -148,9 +152,22 @@
                 } catch (_) {}
             }
 
+            const statusSuccessIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>';
+            const statusErrorIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5" /><path d="M12 17h.01" /><circle cx="12" cy="12" r="9" /></svg>';
+
             function showStatusDialog(title, message, isSuccess) {
+                if (redirectTimer) {
+                    clearTimeout(redirectTimer);
+                    redirectTimer = null;
+                }
+
+                statusDialog.classList.toggle('is-success', isSuccess);
+                statusDialog.classList.toggle('is-error', !isSuccess);
+                statusIconEl.innerHTML = isSuccess ? statusSuccessIcon : statusErrorIcon;
                 statusTitleEl.textContent = title;
                 statusMsgEl.textContent = message;
+                statusHintEl.hidden = !isSuccess;
+
                 statusActionsEl.replaceChildren();
                 if (isSuccess) {
                     const link = document.createElement('a');
@@ -169,7 +186,9 @@
                     form.append(btn);
                     statusActionsEl.append(form);
                 }
-                statusDialog.showModal();
+                if (!statusDialog.open) {
+                    statusDialog.showModal();
+                }
             }
 
             async function startCamera() {
@@ -323,7 +342,7 @@
             }
 
             btnSubmit.addEventListener('click', async () => {
-                if (isSubmitting) return;
+                if (isSubmitting || presensiCompleted) return;
                 if (!lokasiInput.value) {
                     showStatusDialog('Lokasi Belum Siap', 'Aktifkan izin lokasi dan tunggu koordinat terdeteksi sebelum mengirim presensi.', false);
                     return;
@@ -355,9 +374,10 @@
                     const [status, message, kind] = rawText.split('|');
 
                     if (status === 'success') {
+                        presensiCompleted = true;
                         playAudio(kind === 'out' ? soundOut : soundIn);
                         showStatusDialog('Presensi Berhasil', message || 'Presensi berhasil dicatat.', true);
-                        setTimeout(() => { window.location.href = '/dashboard'; }, 1400);
+                        redirectTimer = setTimeout(() => { window.location.href = '/dashboard'; }, 1800);
                     } else {
                         if (kind === 'radius') playAudio(soundRadius);
                         showStatusDialog('Presensi Gagal', message || 'Presensi tidak dapat disimpan.', false);
@@ -366,9 +386,11 @@
                     showStatusDialog('Koneksi Bermasalah', 'Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.', false);
                 } finally {
                     isSubmitting = false;
-                    btnSubmit.textContent = submitDefaultText;
-                    btnSubmit.removeAttribute('aria-disabled');
-                    btnRetake.disabled = false;
+                    if (!presensiCompleted) {
+                        btnSubmit.textContent = submitDefaultText;
+                        btnSubmit.removeAttribute('aria-disabled');
+                        btnRetake.disabled = false;
+                    }
                 }
             });
 
