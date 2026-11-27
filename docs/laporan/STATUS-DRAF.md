@@ -31,13 +31,38 @@
   `SubscriptionRequiredException` menjadi terminal Windows dengan metrik & log group aktif.
 - Tambahan GUI web: **Gambar 4.7** halaman Data Izin/Sakit dan **Gambar 4.8** halaman
   Laporan Presensi (Cetak/Ekspor Excel), diambil dari aplikasi yang berjalan lokal.
-- Proofread PDF terakhir: **33 halaman**, tidak ada halaman kosong; semua gambar sudah
+- Proofread PDF terakhir: **36 halaman**, tidak ada halaman kosong; semua gambar sudah
   diverifikasi cocok dengan file sumber.
 - **Domain `attendify-app.xyz`** sudah dibeli aktif di Rumahweb; 5 screenshot panel DNS
-  (Gambar 3.18–3.22) sudah masuk Bab III.2. **A record root & www mengarah ke Elastic IP
+  (Gambar 3.1–3.5) sudah masuk Bab III.2. **A record root & www mengarah ke Elastic IP
   `3.106.72.32`** (EIP `eipalloc-0d3c4a0feb8e2289b`, terpasang di instance).
-- **Bloker HTTPS**: query otoritatif ke `ns1.rumahweb.com` masih mengembalikan `80.43.1.4`,
-  jadi Certbot belum dijalankan. Perlu hapus A record lama / tunggu propagasi Rumahweb.
+- **HTTPS AKTIF (2026-11-26)**: DNS publik sudah mengarah ke EIP `3.106.72.32`; script
+  `deploy/https-setup.sh` dijalankan via SSM → Certbot 2.6.0 + `python3-certbot-nginx`
+  terpasang, sertifikat Let's Encrypt (YE1) untuk `attendify-app.xyz` & `www` berlaku
+  s/d 2027-02-23, redirect HTTP 301 → HTTPS, `APP_URL=https://attendify-app.xyz`,
+  `SESSION_SECURE_COOKIE=true`, auto-renew timer aktif. Login admin via HTTPS berhasil.
+  Catatan: query ke `ns1.rumahweb.com` masih menampilkan `80.43.1.4`, tetapi resolver
+  publik (8.8.8.8) dan validasi Let's Encrypt sudah melihat EIP dengan benar.
+- Bukti HTTPS: `gambar/41-https-terminal.png` (curl + openssl, terminal asli) dan
+  `gambar/42-https-dashboard.png` (jendela browser lengkap dengan address bar
+  `attendify-app.xyz/admin` — indikator koneksi aman) sudah disisipkan sebagai
+  **Gambar 3.20–3.21** pada Bab III.2. Tabel 4.1 (U-01/U-03/U-04/U-05/U-06), Tabel 4.2
+  baris 1, dan baris "Domain & TLS" diperbarui.
+- Tindak lanjut review agy: teks lama yang menyatakan HTTPS "menyusul" pada Bab I.1,
+  Bab I.2, Bab III.2, Bab VI.1, serta status U-03/U-05/U-06 sudah diselaraskan dengan
+  kondisi aktual (HTTPS terbit 2026-11-26; yang tersisa hanya video demo & uji HP).
+- Proofread PDF terakhir: **36 halaman**, 42 gambar, tidak ada halaman kosong; Gambar 3.21
+  sudah menampilkan address bar browser.
+- **Redesign penuh (branch `redesign/attendify-modern`, worktree `D:\Dev\attendify-redesign`)**
+  sudah diimplementasikan agy dan saya QA: hapus stack legacy, `@layer` CSS + dark mode,
+  manifest PWA, kartu "Hari Ini" siswa, `getUserMedia`, penyatuan view Admin/Guru sadar-role,
+  beranda operasional, hijau semantik. Hasil Gemini ada di dropzone `redesign-context/HASIL-GEMINI.md`.
+- **Gambar 4.1–4.8 sudah diambil ulang** dari UI redesign (login, dashboard siswa 360/480,
+  dashboard admin, CRUD siswa, monitoring, izin/sakit, laporan); file sumber di `gambar/`
+  juga ditimpa agar konsisten. Bab IV.2 ditambah paragraf penjelas redesign. DOCX valid,
+  PDF proofread tetap 36 halaman.
+- **Gambar 3.21 masih merekam dashboard HTTPS build lama** (EC2 belum di-deploy). Setelah
+  commit/push/pull ke EC2, gambar ini perlu di-capture ulang agar identik dengan UI final.
 
 ## Sudah selesai
 
@@ -65,10 +90,10 @@
 | No | Item | Penanggung (usulan) |
 | --- | --- | --- |
 | 1 | Gelar dosen pengampu di cover | Riski |
-| 2 | Domain + HTTPS Let's Encrypt; lalu `SESSION_SECURE_COOKIE=true` & uji GPS/selfie di HP | Irfan |
+| 2 | Uji GPS/selfie dari HP pada HTTPS & perekaman video demo | Irfan |
 | 3 | Aktivasi S3 & CloudWatch Logs (jika diwajibkan dosen), lalu screenshot tambahan | Irfan |
 | 4 | Tautan video demo maks. 10 menit (Tabel 4.2 baris 6) | Riski |
-| 5 | Cek ulang status uji U-01/U-04 setelah HTTPS aktif | Isa |
+| 5 | Cek ulang status uji U-03/U-04/U-05/U-06 setelah HTTPS aktif | Isa |
 
 ## Catatan operasional
 
