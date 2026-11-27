@@ -72,6 +72,13 @@
   Tombol Siswa/Guru/Admin di halaman login berfungsi; banner "Mode Demo Aktif" tampil setelah
   login; jadwal `demo:reset` pukul 02:00 WIB aktif melalui Laravel Scheduler. QA: klik akses
   demo Siswa → `/dashboard`, data 24023 masih "Belum Absen" ✅.
+- **Perbaikan rekap siswa (commit `41612de`)**: query `jmlhadir` sebelumnya menghitung semua
+  presensi sehingga angka Hadir dan Terlambat dobel; sekarang memakai `status = 'hadir'` dan
+  `status = 'terlambat'` secara terpisah. Skenario demo juga diselaraskan (`jam_in` tepat waktu
+  <= 07:00, terlambat > 07:00; `pluck()` di-cast ke string agar kondisi NIS berjalan).
+  **QA live:** Hadir 6 hari, Terlambat 1 hari, badge "Terlambat" tampil di riwayat ✅.
+- Gambar 4.1–4.3 diambil ulang dari **build live** (login dengan panel Akses Demo dan dashboard
+  siswa 360/480 px dengan rekap yang benar). DOCX valid, PDF 36 halaman.
 
 ## Sudah selesai
 
