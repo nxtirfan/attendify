@@ -295,7 +295,13 @@
                                 ])
                                 <span class="attendify-list-body">
                                     <strong class="attendify-list-title">{{ $d->nama_lengkap }}</strong>
-                                    <span class="attendify-list-sub">Masuk {{ $d->jam_in }} &bull; Kelas {{ $d->kelas }}</span>
+                                    <span class="attendify-list-sub">
+                                        @if ($d->jam_in)
+                                            Masuk {{ $d->jam_in }} &bull; Kelas {{ $d->kelas }}
+                                        @else
+                                            {{ $d->status ? ucfirst($d->status) : 'Belum absen' }} &bull; Kelas {{ $d->kelas }}
+                                        @endif
+                                    </span>
                                 </span>
                                 <span class="attendify-rank-pill {{ $loop->iteration == 1 ? 'is-top' : '' }}">
                                     #{{ $loop->iteration }}

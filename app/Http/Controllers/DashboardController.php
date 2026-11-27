@@ -54,8 +54,11 @@ class DashboardController extends Controller
             ->whereYear('tgl_presensi', $tahunini)
             ->first();
 
-        $leaderboard = DB::table('presensi')
-            ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
+        $leaderboard = DB::table('siswa')
+            ->leftJoin('presensi', function ($join) use ($hariini) {
+                $join->on('presensi.siswa_id', '=', 'siswa.siswa_id')
+                    ->where('presensi.tgl_presensi', '=', $hariini);
+            })
             ->select(
                 'presensi.presensi_id',
                 'presensi.jam_in',
@@ -66,9 +69,7 @@ class DashboardController extends Controller
                 'siswa.kelas',
                 'siswa.foto'
             )
-            ->where('presensi.tgl_presensi', $hariini)
-            ->whereNotNull('presensi.jam_in')
-            ->orderBy('presensi.jam_in', 'asc')
+            ->orderByRaw('presensi.jam_in IS NULL, presensi.jam_in ASC')
             ->get();
 
         $namabulan = $this->namaBulan();
