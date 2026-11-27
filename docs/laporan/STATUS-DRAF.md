@@ -79,6 +79,11 @@
   **QA live:** Hadir 6 hari, Terlambat 1 hari, badge "Terlambat" tampil di riwayat ✅.
 - Gambar 4.1–4.3 diambil ulang dari **build live** (login dengan panel Akses Demo dan dashboard
   siswa 360/480 px dengan rekap yang benar). DOCX valid, PDF 36 halaman.
+- **Leaderboard semua siswa (commit `cef0d26`)**: query diubah ke `leftJoin` dari tabel `siswa`
+  supaya keempat siswa tampil; yang belum presensi diurutkan terakhir dengan keterangan
+  "Belum absen". Tangkapan layar live ditambahkan sebagai **Gambar 4.9**.
+  **Proofread FINAL: 37 halaman, 43 gambar, tanpa halaman kosong** (menggantikan angka
+  pada catatan-catatan sebelumnya). QA live: 4 nama tampil di leaderboard ✅.
 
 ## Sudah selesai
 
