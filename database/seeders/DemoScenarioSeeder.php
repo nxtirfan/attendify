@@ -24,13 +24,18 @@ class DemoScenarioSeeder extends Seeder
             ->pluck('siswa_id', 'nis');
 
         foreach ($ids as $nis => $sid) {
+            $nis = (string) $nis; // pluck() meng-cast kunci numerik menjadi int
             // Riwayat 20-26 November 2026
             foreach (range(20, 26) as $day) {
                 $tanggal = sprintf('2026-11-%02d', $day);
                 $status = 'hadir';
-                $jamIn = sprintf('07:%02d:00', 2 + ($day % 5));
+                $jamIn = sprintf('06:%02d:00', 48 + ($day % 10)); // tepat waktu (batas 07:00)
                 $jamOut = sprintf('15:%02d:00', ($day * 3) % 12);
 
+                if ($day === 22 && $nis === '24023') {
+                    $status = 'terlambat';
+                    $jamIn = '07:12:00';
+                }
                 if ($day === 23 && $nis === '24033') {
                     $status = 'terlambat';
                     $jamIn = '07:52:00';
@@ -57,7 +62,7 @@ class DemoScenarioSeeder extends Seeder
         }
 
         // Hari ini (27 November 2026): 24023 sengaja kosong.
-        $this->presensi($ids['24033'], '2026-11-27', '07:04:00', '15:02:00', 'hadir');
+        $this->presensi($ids['24033'], '2026-11-27', '06:58:00', '15:02:00', 'hadir');
         $this->presensi($ids['24042'], '2026-11-27', '07:45:00', null, 'terlambat');
 
         // Satu izin pending untuk didemokan persetujuan 1-klik.

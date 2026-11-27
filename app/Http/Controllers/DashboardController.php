@@ -47,7 +47,7 @@ class DashboardController extends Controller
             ->get();
 
         $rekappresensi = DB::table('presensi')
-            ->selectRaw('COUNT(siswa_id) as jmlhadir, IFNULL(SUM(IF(jam_in > ?, 1, 0)), 0) as jmlterlambat', [$jamMasukBatas])
+            ->selectRaw("IFNULL(SUM(IF(status = 'hadir', 1, 0)), 0) as jmlhadir, IFNULL(SUM(IF(status = 'terlambat', 1, 0)), 0) as jmlterlambat")
             ->where('siswa_id', $siswa_id)
             ->whereIn('status', ['hadir', 'terlambat'])
             ->whereMonth('tgl_presensi', $bulanini)
