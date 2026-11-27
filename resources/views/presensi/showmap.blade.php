@@ -1,31 +1,23 @@
-<style>
-    #map {
-        height: 400px;
-        border-radius: 12px;
-        border: 1px solid rgba(46, 58, 199, 0.16);
-    }
-</style>
-<div id="map"></div>
-<script>
-    var lokasi = "{{ $presensi->lokasi_in }}";
-    var lok = lokasi.split(',');
-    var latitude = lok[0];
-    var longitude = lok[1];
-    var map = L.map('map').setView([latitude, longitude], 18);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    var marker = L.marker([latitude, longitude]).addTo(map);
-    var circle = L.circle([latitude, longitude], {
-        color: 'red',
-        fillColor: '#f03',
-        fillOpacity: 0.5,
-        radius: 20
-    }).addTo(map);
+@php
+  $coords = explode(',', (string) ($presensi->lokasi_in ?? ''));
+  $lat = trim($coords[0] ?? '');
+  $lng = trim($coords[1] ?? '');
+@endphp
 
-    var popup = L.popup()
-        .setLatLng([latitude, longitude])
-        .setContent("{{ $presensi->nama_lengkap }}")
-        .openOn(map);
-</script>
+@if ($presensi && $lat !== '' && $lng !== '')
+  <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+    <span class="fw-semibold">{{ $presensi->nama_lengkap }}</span>
+    <span class="badge bg-primary-lt text-primary">{{ $lat }}, {{ $lng }}</span>
+  </div>
+  <div id="map"
+    style="height: 400px; border-radius: 12px; border: 1px solid rgba(46, 58, 199, 0.16);"
+    data-lat="{{ $lat }}"
+    data-lng="{{ $lng }}"
+    data-nama="{{ $presensi->nama_lengkap }}"
+    data-sekolah-lat="{{ $sekolah_lat ?? $lat }}"
+    data-sekolah-lng="{{ $sekolah_lng ?? $lng }}"
+    data-radius="{{ $radius_m ?? 20 }}">
+  </div>
+@else
+  <div class="alert alert-warning mb-0">Koordinat lokasi presensi tidak tersedia.</div>
+@endif

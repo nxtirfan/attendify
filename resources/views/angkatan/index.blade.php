@@ -1,11 +1,10 @@
-@extends('layouts.admin.tabler')
+@extends('layouts.panel.tabler')
 @section('content')
     <div class="page-header d-print-none" aria-label="Page header">
         <div class="container-xl">
             <div class="row g-2 align-items-center">
                 <div class="col">
-                    <div class="page-pretitle">Data Master</div>
-                    <h2 class="page-title">Data Angkatan</h2>
+                    <h1 class="page-title">Data Angkatan</h1>
                 </div>
             </div>
         </div>

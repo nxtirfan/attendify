@@ -1,0 +1,33 @@
+{
+  "id": "/attendify-pwa",
+  "name": "Attendify — Presensi GPS & Selfie",
+  "short_name": "Attendify",
+  "description": "Sistem presensi sekolah berbasis lokasi GPS dan swafoto.",
+  "lang": "id",
+  "start_url": "/dashboard?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2446c8",
+  "background_color": "#f6f7f9",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

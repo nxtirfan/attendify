@@ -67,6 +67,9 @@ Route::middleware(['guest'])->group(function () {
     })->name('login');
 
     Route::post('/proseslogin', [AuthController::class, 'proseslogin'])->name('proseslogin')->middleware('throttle:5,1');
+    Route::post('/demo-login/{role}', [AuthController::class, 'demoLogin'])
+        ->whereIn('role', ['siswa', 'guru', 'admin'])
+        ->name('demo.login');
 });
 
 // Rute hanya bisa diakses oleh user yang SUDAH login

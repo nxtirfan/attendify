@@ -1,114 +1,174 @@
 @extends('layouts.presensi')
-@section('header')
-
-    <!-- App Header -->
-    <div class="appHeader bg-primary text-light attendify-subheader">
-        <div class="left">
-            <a href="javascript:;" class="headerButton goBack">
-                <ion-icon name="chevron-back-outline"></ion-icon>
-            </a>
-        </div>
-        <div class="pageTitle">Ubah Profil</div>
-        <div class="right"></div>
-    </div>
-    <!-- * App Header -->
-@endsection
+@section('title', 'Attendify · Profil Siswa')
+@section('subpage_back', '/dashboard')
+@section('subpage_title', 'Ubah Profil')
 
 @section('content')
-<div class="attendify-subpage" style="margin-top: 68px">
-    <div class="row">
-        <div class="col">
-            @php
-                $messagesuccess = Session::get('success');
-                $messageerror = Session::get('error');
-            @endphp
-            @if (Session::get('success'))
-            <div class="alert alert-info attendify-alert-info mb-2">
-                <ion-icon name="checkmark-circle-outline"></ion-icon>
-                <div>{{ $messagesuccess }}</div>
+    @php
+        $fotoProfil = !empty($siswa->foto) ? Storage::url('public/uploads/siswa/' . $siswa->foto) : null;
+    @endphp
+    <div class="attendify-subpage attendify-page-stack">
+        @if (Session::get('success'))
+            <div class="attendify-alert attendify-alert--success" role="status">
+                <div>{{ Session::get('success') }}</div>
             </div>
-            @endif
-            @if (Session::get('error'))
-            <div class="alert alert-danger attendify-alert-error mb-2">
-                <ion-icon name="alert-circle-outline"></ion-icon>
-                <div>{{ $messageerror }}</div>
+        @endif
+        @if (Session::get('error'))
+            <div class="attendify-alert attendify-alert--error" role="alert">
+                <div>{{ Session::get('error') }}</div>
             </div>
-            @endif
-        </div>
-    </div>
+        @endif
 
-    <div class="card attendify-card mb-2 attendify-profile-banner">
-        <div class="card-body d-flex align-items-center gap-3">
-            <div class="attendify-profile-avatar">
-                @if(!empty($siswa->foto))
-                    @php
-                        $path = Storage::url('public/uploads/siswa/' . $siswa->foto);
-                    @endphp
-                    <img src="{{ $path }}" alt="Foto Profil" class="imaged w64 rounded">
-                @else
-                    <img src="{{ asset('assets/img/sample/avatar/avatar1.jpg') }}" alt="Foto Profil" class="imaged w64 rounded">
-                @endif
-            </div>
-            <div class="attendify-profile-meta">
-                <h4 class="attendify-profile-name">{{ $siswa->nama_lengkap }}</h4>
-                <div class="attendify-profile-tags">
+        <section class="attendify-card attendify-profile-banner" aria-label="Ringkasan akun">
+            @include('layouts.partials.avatar', [
+                'src' => $fotoProfil,
+                'name' => $siswa->nama_lengkap,
+                'initials' => Auth::user()->initials(),
+                'size' => 'lg',
+                'imgId' => 'profile-preview',
+                'fallbackId' => 'profile-initials-fallback',
+                'keepPreviewImg' => true,
+            ])
+            <div>
+                <h2 class="attendify-profile-name">{{ $siswa->nama_lengkap }}</h2>
+                <div class="attendify-badge-row">
                     <span class="attendify-badge attendify-badge--hadir">NIS: {{ $siswa->nis }}</span>
-                    @if(!empty($siswa->kelas))
+                    @if (!empty($siswa->kelas))
                         <span class="attendify-badge attendify-badge--izin">Kelas {{ $siswa->kelas }}</span>
                     @endif
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="card attendify-card">
-        <div class="card-body">
-            <form action="/presensi/{{ $siswa->nis }}/updateprofile" method="POST" enctype="multipart/form-data">
+        <section class="attendify-card" aria-labelledby="profile-form-heading">
+            <h2 id="profile-form-heading" class="attendify-section-title mb-2">Perbarui Identitas &amp; Sandi</h2>
+            <form action="/presensi/{{ $siswa->nis }}/updateprofile" method="POST" enctype="multipart/form-data" class="attendify-form">
                 @csrf
-                <div class="col p-0">
-                    <div class="form-group boxed">
-                        <label class="attendify-field-label">Nama Lengkap</label>
-                        <div class="input-wrapper">
-                            <input type="text" class="form-control attendify-input" value="{{ $siswa->nama_lengkap }}" name="nama_lengkap" placeholder="Nama Lengkap" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="form-group boxed">
-                        <label class="attendify-field-label">Nomor HP / WhatsApp</label>
-                        <div class="input-wrapper">
-                            <input type="text" class="form-control attendify-input" value="{{ $siswa->no_hp }}" name="no_hp" placeholder="No. HP" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="form-group boxed">
-                        <label class="attendify-field-label">Kata Sandi Baru <small class="text-muted">(Opsional)</small></label>
-                        <div class="input-wrapper">
-                            <input type="password" class="form-control attendify-input" name="password" placeholder="Kosongkan jika tidak ingin mengubah kata sandi" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="form-group boxed">
-                        <label class="attendify-field-label">Foto Profil</label>
-                        <div class="custom-file-upload attendify-upload-box" id="fileUpload1">
-                            <input type="file" name="foto" id="fileuploadInput" accept=".png, .jpg, .jpeg">
-                            <label for="fileuploadInput">
-                                <span>
-                                    <strong>
-                                        <ion-icon name="cloud-upload-outline" role="img" class="md hydrated" aria-label="cloud upload outline"></ion-icon>
-                                        <i>Ketuk untuk Mengunggah Foto Baru (.jpg / .png)</i>
-                                    </strong>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="form-group boxed mt-2 mb-0">
-                        <div class="input-wrapper">
-                            <button type="submit" class="btn btn-primary btn-block attendify-btn-action">
-                                <ion-icon name="refresh-outline"></ion-icon>
-                                Simpan Perubahan
-                            </button>
-                        </div>
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="nama_lengkap">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama_lengkap"
+                        name="nama_lengkap"
+                        class="attendify-input"
+                        value="{{ $siswa->nama_lengkap }}"
+                        autocomplete="name"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="no_hp">Nomor HP / WhatsApp</label>
+                    <input
+                        type="tel"
+                        id="no_hp"
+                        name="no_hp"
+                        class="attendify-input"
+                        value="{{ $siswa->no_hp }}"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        maxlength="20">
+                </div>
+
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="password">Kata Sandi Baru <span class="attendify-optional">(Opsional)</span></label>
+                    <div class="attendify-password-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="attendify-input"
+                            minlength="6"
+                            autocomplete="new-password"
+                            placeholder="Kosongkan jika tidak ingin mengubah kata sandi">
+                        <button
+                            type="button"
+                            class="attendify-pw-toggle"
+                            id="toggle-profile-pw"
+                            aria-label="Tampilkan kata sandi"
+                            aria-controls="password"
+                            aria-pressed="false">
+                            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                                <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                                <path d="M16.681 16.673A8.717 8.717 0 0 1 12 18c-5.5 0-9.5-5-10-6 .618-1.158 1.908-2.88 3.806-4.191m2.976-1.366A9.858 9.858 0 0 1 12 6c5.5 0 9.5 5 10 6a14.482 14.482 0 0 1-2.502 3.218" />
+                                <path d="M3 3l18 18" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
+
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="fileuploadInput">Foto Profil (.jpg / .png, maks. 2MB)</label>
+                    <label class="attendify-upload-box" for="fileuploadInput">
+                        <input type="file" name="foto" id="fileuploadInput" accept=".png, .jpg, .jpeg" class="attendify-upload-box__input">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 18a4.6 4.4 0 0 1 0-9 5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7h-1" />
+                            <path d="M9 15l3-3 3 3" />
+                            <path d="M12 12v9" />
+                        </svg>
+                        <span id="upload-filename">Ketuk untuk memilih foto baru</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="attendify-btn attendify-btn--primary attendify-btn--block">
+                    Simpan Perubahan
+                </button>
             </form>
-        </div>
+        </section>
+
+        <section class="attendify-card" aria-label="Keluar dari akun">
+            <a href="/proseslogout" class="attendify-btn attendify-btn--danger-outline attendify-btn--block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2" />
+                    <path d="M9 12h12l-3-3m0 6l3-3" />
+                </svg>
+                Keluar dari Akun
+            </a>
+        </section>
     </div>
-</div>
 @endsection
+
+@push('myscript')
+    <script>
+        (() => {
+            const fileInput = document.getElementById('fileuploadInput');
+            const previewImg = document.getElementById('profile-preview');
+            const fallbackEl = document.getElementById('profile-initials-fallback');
+            const filenameLabel = document.getElementById('upload-filename');
+            const pwInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('toggle-profile-pw');
+
+            fileInput?.addEventListener('change', () => {
+                const file = fileInput.files?.[0];
+                if (!file) return;
+                filenameLabel.textContent = file.name;
+                if (previewImg && file.type.startsWith('image/')) {
+                    const url = URL.createObjectURL(file);
+                    previewImg.src = url;
+                    previewImg.hidden = false;
+                    if (fallbackEl) fallbackEl.hidden = true;
+                    previewImg.onload = () => URL.revokeObjectURL(url);
+                }
+            });
+
+            if (toggleBtn && pwInput) {
+                const eyeOpen = toggleBtn.querySelector('.icon-eye');
+                const eyeOff = toggleBtn.querySelector('.icon-eye-off');
+                toggleBtn.addEventListener('click', () => {
+                    const isVisible = pwInput.type === 'text';
+                    pwInput.type = isVisible ? 'password' : 'text';
+                    toggleBtn.setAttribute('aria-pressed', String(!isVisible));
+                    toggleBtn.setAttribute('aria-label', isVisible ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+                    if (eyeOpen && eyeOff) {
+                        eyeOpen.hidden = !isVisible;
+                        eyeOff.hidden = isVisible;
+                    }
+                });
+            }
+        })();
+    </script>
+@endpush
