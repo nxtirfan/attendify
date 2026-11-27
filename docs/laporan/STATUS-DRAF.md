@@ -61,8 +61,13 @@
   dashboard admin, CRUD siswa, monitoring, izin/sakit, laporan); file sumber di `gambar/`
   juga ditimpa agar konsisten. Bab IV.2 ditambah paragraf penjelas redesign. DOCX valid,
   PDF proofread tetap 36 halaman.
-- **Gambar 3.21 masih merekam dashboard HTTPS build lama** (EC2 belum di-deploy). Setelah
-  commit/push/pull ke EC2, gambar ini perlu di-capture ulang agar identik dengan UI final.
+- **Deploy final selesai (27 Nov 2026)**: commit `e3905c8` sudah di-push ke `origin/main`;
+  EC2 menarik build tersebut, menjalankan `migrate`, `db:seed`, dan `DemoScenarioSeeder`,
+  lalu `config/route/view:cache`. Verifikasi: HTTP 301 → HTTPS, HTTPS 200, manifest 200,
+  judul `Attendify · Masuk`, CSS `@layer` aktif, `sparkle` tidak ada.
+- **Gambar 3.21 sudah di-capture ulang** dari build final di `https://attendify-app.xyz/admin`
+  (address bar terlihat, nama `Admin Kelompok 9`, dan data skenario demo). Proofread PDF
+  terakhir: 36 halaman, 42 gambar, tanpa halaman kosong.
 
 ## Sudah selesai
 
