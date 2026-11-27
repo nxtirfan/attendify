@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512" fill="none" role="img" aria-label="Attendify">
-  <rect x="0" y="0" width="48" height="48" rx="13" fill="#1E2A78"/>
-  <path d="M24 9.2C21.6 9.2 19.55 10.7 18.65 12.95L9.95 35.1C9.45 36.45 10.45 37.8 11.85 37.8H16.05C17.0 37.8 17.85 37.2 18.2 36.3L22.55 24.45C23.0 23.2 25.0 23.2 25.45 24.45L29.8 36.3C30.15 37.2 31.0 37.8 31.95 37.8H36.15C37.55 37.8 38.55 36.45 38.05 35.1L29.35 12.95C28.45 10.7 26.4 9.2 24 9.2Z" fill="#FFFFFF"/>
-  <path d="M20.35 30.3C20.0 29.6 20.5 28.8 21.3 28.8H26.7C27.5 28.8 28.0 29.6 27.65 30.3L24.75 38.55C24.45 39.2 23.55 39.2 23.25 38.55L20.35 30.3Z" fill="#5AD8E6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Attendify">
+  <rect width="48" height="48" rx="12" fill="#2446C8"/>
+  <path d="M24 10L36 37H29.8L24 23.5L18.2 37H12L24 10Z" fill="#FFFFFF"/>
+  <circle cx="24" cy="33.5" r="3.2" fill="#4ADE80"/>
 </svg>

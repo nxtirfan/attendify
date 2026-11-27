@@ -1,54 +1,132 @@
 /*!
- * Attendify Admin & Guru UI Theme — Fase 3 (Tabler Desktop Override)
- * Palet "Yurameku" (Night Neon — Inspired by 25-ji, Nightcord de.)
- * Primer Indigo Royal: #2E3AC7 | Night Blue: #1E2A78 | Deep Navy: #0D1442
- * Aksen Neon: Cyan #5AD8E6 | Pink #F7A8D8 | Amber #FFC94D
- * Permukaan Terang: #F4F6FE | Tanpa Hijau/Emerald
+ * Attendify Admin & Guru UI Theme — Tokens Baru, Hijau Semantik, & Dark Mode
  */
 
-:root,
-body,
-[data-bs-theme="light"] {
-  --tblr-primary: #2E3AC7;
-  --tblr-primary-rgb: 46, 58, 199;
-  --tblr-primary-fg: #FFFFFF;
-  --tblr-primary-darken: #1E2A78;
-  --tblr-primary-lt: #EEF0FE;
-  --tblr-primary-lt-rgb: 238, 240, 254;
-  --tblr-body-bg: #F4F6FE;
-  --tblr-body-bg-rgb: 244, 246, 254;
-  --tblr-body-color: #161B3D;
-  --tblr-muted: #646B96;
-  --tblr-card-bg: #FFFFFF;
-  --tblr-card-border-color: rgba(46, 58, 199, .12);
-  --tblr-border-color: rgba(46, 58, 199, .12);
-  --tblr-link-color: #2E3AC7;
-  --tblr-link-hover-color: #1E2A78;
-  /* Override Tabler semantic colors to eliminate green/emerald */
-  --tblr-success: #2E3AC7;
-  --tblr-success-rgb: 46, 58, 199;
-  --tblr-success-lt: #EEF0FE;
-  --tblr-green: #2E3AC7;
-  --tblr-green-rgb: 46, 58, 199;
-  --tblr-azure: #1E2A78;
-  --tblr-azure-rgb: 30, 42, 120;
-  --tblr-info: #5AD8E6;
-  --tblr-info-rgb: 90, 216, 230;
-  --tblr-warning: #FFC94D;
-  --tblr-warning-rgb: 255, 201, 77;
-  --tblr-danger: #E11D48;
-  --tblr-danger-rgb: 225, 29, 72;
-  --attendify-indigo: #2E3AC7;
-  --attendify-night: #1E2A78;
-  --attendify-navy: #0D1442;
-  --attendify-cyan: #5AD8E6;
-  --attendify-pink: #F7A8D8;
-  --attendify-amber: #FFC94D;
-  --attendify-surface: #F4F6FE;
+:root {
+  color-scheme: light dark;
+  --scheme-resolved: light;
+
+  @media (prefers-color-scheme: dark) {
+    --scheme-resolved: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --scheme-resolved: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --scheme-resolved: light;
+  }
+
+  --tblr-primary: #2446c8;
+  --tblr-primary-rgb: 36, 70, 200;
+  --tblr-primary-fg: #ffffff;
+  --tblr-primary-darken: #1b36a3;
+  --tblr-primary-lt: #eef2ff;
+  --tblr-primary-lt-rgb: 238, 242, 255;
+
+  --tblr-body-bg: #f6f7f9;
+  --tblr-body-bg-rgb: 246, 247, 249;
+  --tblr-body-color: #111827;
+  --tblr-muted: #4b5563;
+  --tblr-card-bg: #ffffff;
+  --tblr-card-border-color: #d1d5db;
+  --tblr-border-color: #d1d5db;
+  --tblr-link-color: #2446c8;
+  --tblr-link-hover-color: #1b36a3;
+
+  --tblr-success: #15803d;
+  --tblr-success-rgb: 21, 128, 61;
+  --tblr-success-lt: #dcfce7;
+  --tblr-info: #0369a1;
+  --tblr-info-rgb: 3, 105, 161;
+  --tblr-warning: #b45309;
+  --tblr-warning-rgb: 180, 83, 9;
+  --tblr-danger: #b91c1c;
+  --tblr-danger-rgb: 185, 28, 28;
+
+  --attendify-ok: #15803d;
+  --attendify-ok-soft: #dcfce7;
+  --attendify-warn: #b45309;
+  --attendify-warn-soft: #fef3c7;
+  --attendify-danger: #b91c1c;
+  --attendify-danger-soft: #fee2e2;
+  --attendify-info: #0369a1;
+  --attendify-info-soft: #e0f2fe;
+  --attendify-brand: #2446c8;
+  --attendify-brand-soft: #eef2ff;
+  --attendify-surface-subtle: #f1f3f7;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --tblr-primary: light-dark(#2446c8, #7ba2ff);
+    --tblr-primary-fg: light-dark(#ffffff, #0b0f17);
+    --tblr-primary-darken: light-dark(#1b36a3, #9cb9ff);
+    --tblr-primary-lt: light-dark(#eef2ff, #172554);
+    --tblr-body-bg: light-dark(#f6f7f9, #0b0f17);
+    --tblr-body-color: light-dark(#111827, #f3f4f6);
+    --tblr-muted: light-dark(#4b5563, #9ca3af);
+    --tblr-card-bg: light-dark(#ffffff, #131924);
+    --tblr-card-border-color: light-dark(#d1d5db, #2a3446);
+    --tblr-border-color: light-dark(#d1d5db, #2a3446);
+    --tblr-bg-surface: light-dark(#ffffff, #131924);
+    --tblr-bg-surface-secondary: light-dark(#f1f3f7, #1c2433);
+    --tblr-link-color: light-dark(#2446c8, #7ba2ff);
+    --tblr-link-hover-color: light-dark(#1b36a3, #9cb9ff);
+
+    --attendify-ok: light-dark(#15803d, #4ade80);
+    --attendify-ok-soft: light-dark(#dcfce7, #052e16);
+    --attendify-warn: light-dark(#b45309, #fbbf24);
+    --attendify-warn-soft: light-dark(#fef3c7, #451a03);
+    --attendify-danger: light-dark(#b91c1c, #f87171);
+    --attendify-danger-soft: light-dark(#fee2e2, #450a0a);
+    --attendify-info: light-dark(#0369a1, #38bdf8);
+    --attendify-info-soft: light-dark(#e0f2fe, #082f49);
+    --attendify-brand: light-dark(#2446c8, #7ba2ff);
+    --attendify-brand-soft: light-dark(#eef2ff, #172554);
+    --attendify-surface-subtle: light-dark(#f1f3f7, #1c2433);
+  }
+}
+
+@container style(--scheme-resolved: dark) {
+  body {
+    --tblr-primary-rgb: 123, 162, 255;
+    --tblr-body-bg-rgb: 11, 15, 23;
+  }
+
+  .table,
+  .card,
+  .modal-content,
+  .list-group-item {
+    background-color: var(--tblr-card-bg);
+    color: var(--tblr-body-color);
+    border-color: var(--tblr-border-color);
+  }
+
+  .form-control,
+  .form-select {
+    background-color: #0b0f17;
+    color: #f3f4f6;
+    border-color: #2a3446;
+  }
+
+  .dropdown-menu {
+    background-color: #131924;
+    border-color: #2a3446;
+    color: #f3f4f6;
+  }
+
+  .dropdown-item:hover {
+    background-color: #1c2433;
+    color: #f3f4f6;
+  }
 }
 
 body {
-  background-color: var(--tblr-body-bg) !important;
+  background-color: var(--tblr-body-bg);
   color: var(--tblr-body-color);
 }
 
@@ -57,18 +135,16 @@ body {
 }
 
 /* ==========================================================================
-   1. SIDEBAR (ADMIN & GURU) — Gradasi Navy #0D1442 -> Indigo #1E2A78
+   1. SIDEBAR (ADMIN & GURU) — Tenang & Bersih Tanpa Glow Neon
    ========================================================================== */
-.navbar-vertical.navbar-expand-lg.navbar-dark,
 aside.navbar-vertical.navbar-dark {
-  background: linear-gradient(180deg, #0D1442 0%, #1E2A78 100%) !important;
-  border-right: 1px solid rgba(90, 216, 230, 0.16) !important;
-  box-shadow: 4px 0 24px rgba(13, 20, 66, 0.18);
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
 }
 
 .navbar-vertical .navbar-brand {
   padding: 1.15rem 1rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
   margin-bottom: 0.35rem;
 }
 
@@ -76,7 +152,6 @@ aside.navbar-vertical.navbar-dark {
   height: 36px;
   width: auto;
   max-width: 148px;
-  filter: drop-shadow(0 2px 10px rgba(90, 216, 230, 0.22));
 }
 
 .navbar-vertical .navbar-nav .nav-item {
@@ -86,90 +161,73 @@ aside.navbar-vertical.navbar-dark {
 .navbar-vertical .navbar-nav .nav-link {
   border-radius: 10px;
   padding: 0.58rem 0.85rem;
-  color: rgba(244, 246, 254, 0.82) !important;
+  color: rgb(243 244 246 / 0.82);
   font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.navbar-vertical .navbar-nav .nav-link .nav-link-icon {
-  color: rgba(90, 216, 230, 0.78) !important;
-  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .navbar-vertical .navbar-nav .nav-link:hover,
 .navbar-vertical .navbar-nav .nav-link:focus {
-  background-color: rgba(90, 216, 230, 0.12) !important;
-  color: #FFFFFF !important;
-}
-
-.navbar-vertical .navbar-nav .nav-link:hover .nav-link-icon {
-  color: #5AD8E6 !important;
+  background-color: rgb(255 255 255 / 0.08);
+  color: #ffffff;
 }
 
 .navbar-vertical .navbar-nav .nav-item.active > .nav-link,
 .navbar-vertical .navbar-nav .nav-link.active {
-  background: linear-gradient(90deg, rgba(46, 58, 199, 0.92) 0%, rgba(46, 58, 199, 0.58) 100%) !important;
-  color: #FFFFFF !important;
+  background-color: #2446c8;
+  color: #ffffff;
   font-weight: 600;
-  box-shadow: inset 3px 0 0 #5AD8E6, 0 4px 14px rgba(13, 20, 66, 0.28);
 }
 
-.navbar-vertical .navbar-nav .nav-item.active > .nav-link .nav-link-icon,
-.navbar-vertical .navbar-nav .nav-link.active .nav-link-icon {
-  color: #5AD8E6 !important;
-}
-
-.navbar-vertical.navbar-dark .dropdown-menu {
-  background-color: rgba(13, 20, 66, 0.55) !important;
+.navbar-vertical.navbar-dark #sidebar-menu .dropdown-menu {
+  background-color: rgb(15 23 42 / 0.72);
   border-radius: 10px;
   margin: 0.2rem 0.25rem 0.35rem 0.75rem;
   padding: 0.3rem 0;
-  border-left: 2px solid rgba(90, 216, 230, 0.32) !important;
+  border-left: 2px solid rgb(123 162 255 / 0.45);
 }
 
-.navbar-vertical.navbar-dark .dropdown-menu .dropdown-item {
-  color: rgba(244, 246, 254, 0.78) !important;
+.navbar-vertical.navbar-dark #sidebar-menu .dropdown-menu .dropdown-item {
+  color: rgb(243 244 246 / 0.8);
   padding: 0.42rem 0.9rem;
   border-radius: 8px;
   font-size: 0.86rem;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.navbar-vertical.navbar-dark .dropdown-menu .dropdown-item:hover,
-.navbar-vertical.navbar-dark .dropdown-menu .dropdown-item.active {
-  background-color: rgba(90, 216, 230, 0.14) !important;
-  color: #5AD8E6 !important;
+.navbar-vertical.navbar-dark #sidebar-menu .dropdown-menu .dropdown-item:hover,
+.navbar-vertical.navbar-dark #sidebar-menu .dropdown-menu .dropdown-item.active {
+  background-color: rgb(36 70 200 / 0.35);
+  color: #ffffff;
   font-weight: 600;
+}
+
+.navbar-vertical.navbar-dark .dropdown-menu.attendify-admin-user-menu {
+  background-color: var(--tblr-card-bg);
+  color: var(--tblr-body-color);
+  border: 1px solid var(--tblr-border-color);
+  border-radius: 10px;
+  margin-top: 0.4rem;
+  padding: 0.25rem 0;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.16);
+}
+
+.navbar-vertical.navbar-dark .dropdown-menu.attendify-admin-user-menu .dropdown-item:hover {
+  background-color: var(--attendify-surface-subtle);
 }
 
 /* ==========================================================================
-   2. HEADER / TOPBAR & PAGE HEADER
+   2. HEADER & PAGE HEADER
    ========================================================================== */
 header.navbar.navbar-light {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(46, 58, 199, 0.10) !important;
-  box-shadow: 0 2px 12px rgba(46, 58, 199, 0.04);
+  background-color: var(--tblr-card-bg);
+  border-bottom: 1px solid var(--tblr-border-color);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 .attendify-admin-avatar {
-  background: linear-gradient(135deg, #2E3AC7 0%, #1E2A78 100%) !important;
-  color: #5AD8E6 !important;
+  background-color: var(--attendify-brand-soft);
+  color: var(--attendify-brand);
   font-weight: 700;
-  border: 1.5px solid rgba(90, 216, 230, 0.45);
-  box-shadow: 0 2px 8px rgba(46, 58, 199, 0.22);
-}
-
-.attendify-role-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #2E3AC7;
-  background-color: #EEF0FE;
-  padding: 1px 8px;
-  border-radius: 999px;
+  border: 1px solid var(--tblr-border-color);
 }
 
 .page-header {
@@ -178,302 +236,527 @@ header.navbar.navbar-light {
 }
 
 .page-pretitle {
-  color: #2E3AC7 !important;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
+  color: var(--tblr-muted);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  margin-bottom: 0.15rem;
 }
 
 .page-title {
-  color: #0D1442 !important;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.attendify-user-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.attendify-user-meta__handle {
+  opacity: 0.85;
+}
+
+.attendify-user-dropdown-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.page-title {
+  color: var(--tblr-body-color);
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
 /* ==========================================================================
-   3. CARDS & STATISTIK (DASHBOARD ADMIN & GURU)
+   3. CARDS, KPI & GRAFIK MINGGUAN
    ========================================================================== */
 .card {
-  border-radius: 16px !important;
-  border: 1px solid rgba(46, 58, 199, 0.12) !important;
-  box-shadow: 0 8px 24px rgba(46, 58, 199, 0.08) !important;
-  background-color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid var(--tblr-border-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+  background-color: var(--tblr-card-bg);
 }
 
 .card-header {
-  border-bottom: 1px solid rgba(46, 58, 199, 0.10);
+  border-bottom: 1px solid var(--tblr-border-color);
   padding: 1rem 1.25rem;
 }
 
 .attendify-stat-card-admin {
   position: relative;
-  overflow: hidden;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.attendify-stat-card-admin:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(46, 58, 199, 0.14) !important;
+.attendify-stat-card-admin--alert {
+  border-color: color-mix(in srgb, var(--attendify-danger) 35%, var(--tblr-border-color));
+  background-color: color-mix(in srgb, var(--attendify-danger-soft) 35%, var(--tblr-card-bg));
 }
 
-.attendify-stat-card-admin::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: #2E3AC7;
-}
-
-.attendify-stat-card-admin--siswa::before {
-  background: linear-gradient(180deg, #1E2A78 0%, #2E3AC7 100%);
-}
-
-.attendify-stat-card-admin--hadir::before {
-  background: linear-gradient(180deg, #2E3AC7 0%, #5AD8E6 100%);
-}
-
-.attendify-stat-card-admin--izin::before {
-  background: #5AD8E6;
-}
-
-.attendify-stat-card-admin--sakit::before {
-  background: #F7A8D8;
-}
-
-.attendify-stat-card-admin--terlambat::before {
-  background: #FFC94D;
-}
-
-.avatar.attendify-avatar--siswa {
-  background-color: rgba(30, 42, 120, 0.12) !important;
-  color: #1E2A78 !important;
+.attendify-stat-value {
+  font-variant-numeric: tabular-nums;
 }
 
 .avatar.attendify-avatar--hadir {
-  background-color: rgba(46, 58, 199, 0.14) !important;
-  color: #2E3AC7 !important;
+  background-color: var(--attendify-ok-soft);
+  color: var(--attendify-ok);
 }
 
 .avatar.attendify-avatar--izin {
-  background-color: rgba(90, 216, 230, 0.22) !important;
-  color: #0E7490 !important;
+  background-color: var(--attendify-info-soft);
+  color: var(--attendify-info);
 }
 
+.avatar.attendify-avatar--belum-absen,
 .avatar.attendify-avatar--sakit {
-  background-color: rgba(247, 168, 216, 0.26) !important;
-  color: #9D174D !important;
+  background-color: var(--attendify-danger-soft);
+  color: var(--attendify-danger);
 }
 
 .avatar.attendify-avatar--terlambat {
-  background-color: rgba(255, 201, 77, 0.26) !important;
-  color: #92400E !important;
+  background-color: var(--attendify-warn-soft);
+  color: var(--attendify-warn);
+}
+
+.avatar.attendify-avatar--muted {
+  background-color: var(--attendify-surface-subtle);
+  color: var(--tblr-muted);
+}
+
+.attendify-inline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
+}
+
+.attendify-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  gap: 0.35rem;
+}
+
+.attendify-empty-state--compact {
+  padding: 1.15rem 0.75rem;
+}
+
+.attendify-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background-color: var(--attendify-surface-subtle);
+  color: var(--tblr-muted);
+  margin-bottom: 0.2rem;
+}
+
+.attendify-empty-state__icon--ok {
+  background-color: var(--attendify-ok-soft);
+  color: var(--attendify-ok);
+}
+
+.attendify-empty-state__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tblr-body-color);
+}
+
+.attendify-empty-state__desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--tblr-muted);
+  max-width: 34ch;
+  line-height: 1.45;
+}
+
+.attendify-empty-state__link {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.attendify-empty-state__link:hover {
+  text-decoration: underline;
+}
+
+/* Grafik Kehadiran 7 Hari Terakhir */
+.attendify-legend-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.attendify-legend-dot--hadir {
+  background-color: var(--attendify-ok);
+}
+
+.attendify-legend-dot--terlambat {
+  background-color: var(--attendify-warn);
+}
+
+.attendify-legend-dot--izin {
+  background-color: var(--attendify-info);
+}
+
+.attendify-weekly-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+  min-height: 200px;
+  padding-top: 0.5rem;
+}
+
+.attendify-weekly-chart__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.attendify-weekly-chart__count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tblr-body-color);
+}
+
+.attendify-weekly-chart__track {
+  width: 100%;
+  max-width: 40px;
+  height: 135px;
+  border-radius: 8px;
+  background-color: var(--attendify-surface-subtle);
+  border: 1px solid var(--tblr-border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.attendify-weekly-chart__seg {
+  width: 100%;
+  min-height: 3px;
+}
+
+.attendify-weekly-chart__seg--hadir {
+  background-color: var(--attendify-ok);
+}
+
+.attendify-weekly-chart__seg--terlambat {
+  background-color: var(--attendify-warn);
+}
+
+.attendify-weekly-chart__seg--izin {
+  background-color: var(--attendify-info);
+}
+
+.attendify-weekly-chart__day {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tblr-body-color);
+}
+
+.attendify-weekly-chart__date {
+  font-size: 0.7rem;
+  color: var(--tblr-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   4. BUTTONS, FORMS & INPUTS
+   4. BUTTONS, FORMS & BADGES
    ========================================================================== */
 .btn {
   border-radius: 10px;
   font-weight: 600;
-  transition: all 0.18s ease;
 }
 
 .btn-primary {
-  background-color: #2E3AC7 !important;
-  border-color: #2E3AC7 !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(46, 58, 199, 0.22);
+  background-color: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+  color: var(--tblr-primary-fg);
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-  background-color: #1E2A78 !important;
-  border-color: #5AD8E6 !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 0 0 3px rgba(90, 216, 230, 0.28), 0 6px 16px rgba(46, 58, 199, 0.28) !important;
+  background-color: var(--tblr-primary-darken);
+  border-color: var(--tblr-primary-darken);
 }
 
-/* Override any remaining btn-success or export button to Yurameku night-cyan */
-.btn-success,
+.attendify-btn-approve {
+  background-color: var(--attendify-ok);
+  border-color: var(--attendify-ok);
+  color: #ffffff;
+}
+
+@container style(--scheme-resolved: dark) {
+  .attendify-btn-approve {
+    color: #052e16;
+  }
+}
+
+.attendify-admin-user-menu {
+  min-width: 17rem;
+}
+
+.attendify-admin-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  white-space: nowrap;
+}
+
+.attendify-admin-theme-btn svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.attendify-admin-theme-btn[aria-pressed="true"] {
+  background-color: var(--tblr-primary);
+  border-color: var(--tblr-primary);
+  color: var(--tblr-primary-fg);
+}
+
 .attendify-btn-export {
-  background-color: #1E2A78 !important;
-  border-color: rgba(90, 216, 230, 0.45) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(30, 42, 120, 0.18);
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #ffffff;
 }
 
-.btn-success:hover,
-.attendify-btn-export:hover,
-.btn-success:focus,
-.attendify-btn-export:focus {
-  background-color: #0D1442 !important;
-  border-color: #5AD8E6 !important;
-  color: #5AD8E6 !important;
-  box-shadow: 0 0 0 3px rgba(90, 216, 230, 0.26) !important;
-}
-
-.btn-danger {
-  background-color: #E11D48 !important;
-  border-color: #E11D48 !important;
-  color: #FFFFFF !important;
-}
-
-.btn-danger:hover {
-  background-color: #BE123C !important;
-  border-color: #F7A8D8 !important;
+.attendify-btn-export:hover {
+  background-color: #0f172a;
+  color: #ffffff;
 }
 
 .form-control,
 .form-select {
-  border-radius: 10px !important;
-  border: 1px solid rgba(46, 58, 199, 0.18);
-  padding: 0.52rem 0.85rem;
-  color: #161B3D;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: #2E3AC7 !important;
-  box-shadow: 0 0 0 3px rgba(90, 216, 230, 0.25) !important;
-}
-
-.input-icon .form-control {
-  padding-left: 2.5rem;
-}
-
-.input-icon-addon {
-  color: #2E3AC7;
-}
-
-.form-label {
-  font-weight: 600;
-  font-size: 0.82rem;
-  color: #1E2A78;
-  margin-bottom: 0.35rem;
-}
-
-/* ==========================================================================
-   5. TABLES, BADGES & ALERTS (TANPA HIJAU)
-   ========================================================================== */
-.table {
-  border-color: rgba(46, 58, 199, 0.12);
+  border-radius: 10px;
 }
 
 .table thead th {
-  background-color: #EEF0FE !important;
-  color: #1E2A78 !important;
-  font-weight: 700 !important;
+  background-color: var(--attendify-surface-subtle);
+  color: var(--tblr-body-color);
+  font-weight: 700;
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-bottom: 1px solid rgba(46, 58, 199, 0.18) !important;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tblr-border-color);
 }
 
 .table tbody td {
   vertical-align: middle;
-  color: #161B3D;
 }
 
-.table-hover tbody tr:hover > *,
-.table tbody tr:hover > * {
-  background-color: rgba(46, 58, 199, 0.04) !important;
-}
-
-/* Status Badges — Palet Yurameku (Tanpa Hijau) */
 .badge {
-  border-radius: 8px;
-  padding: 0.32em 0.68em;
+  border-radius: 6px;
+  padding: 0.34em 0.65em;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .badge.bg-success,
 .badge.attendify-badge-hadir,
 .badge.attendify-badge-disetujui {
-  background-color: rgba(46, 58, 199, 0.14) !important;
-  color: #2E3AC7 !important;
-  border: 1px solid rgba(46, 58, 199, 0.30);
+  background-color: var(--attendify-ok-soft);
+  color: var(--attendify-ok);
 }
 
 .badge.bg-warning,
 .badge.attendify-badge-pending,
 .badge.attendify-badge-terlambat {
-  background-color: rgba(255, 201, 77, 0.24) !important;
-  color: #92400E !important;
-  border: 1px solid rgba(255, 201, 77, 0.50);
+  background-color: var(--attendify-warn-soft);
+  color: var(--attendify-warn);
 }
 
 .badge.bg-info,
 .badge.attendify-badge-izin {
-  background-color: rgba(90, 216, 230, 0.22) !important;
-  color: #0E7490 !important;
-  border: 1px solid rgba(90, 216, 230, 0.48);
+  background-color: var(--attendify-info-soft);
+  color: var(--attendify-info);
 }
 
-.badge.bg-primary.attendify-badge-sakit {
-  background-color: rgba(247, 168, 216, 0.28) !important;
-  color: #9D174D !important;
-  border: 1px solid rgba(247, 168, 216, 0.55);
+.badge.attendify-badge-sakit {
+  background-color: var(--attendify-brand-soft);
+  color: var(--attendify-brand);
 }
 
 .badge.bg-danger,
 .badge.attendify-badge-ditolak,
 .badge.attendify-badge-alpha {
-  background-color: rgba(225, 29, 72, 0.12) !important;
-  color: #BE123C !important;
-  border: 1px solid rgba(225, 29, 72, 0.28);
+  background-color: var(--attendify-danger-soft);
+  color: var(--attendify-danger);
 }
 
-.alert-success {
-  background-color: #EEF0FE !important;
-  border-color: rgba(46, 58, 199, 0.28) !important;
-  color: #1E2A78 !important;
-  border-radius: 12px;
-  font-weight: 500;
-}
-
-.alert-warning {
-  background-color: rgba(255, 201, 77, 0.18) !important;
-  border-color: rgba(255, 201, 77, 0.48) !important;
-  color: #92400E !important;
-  border-radius: 12px;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   6. MODALS, LEAFLET MAP & FOOTER
-   ========================================================================== */
-.modal-content {
-  border-radius: 16px !important;
-  border: 1px solid rgba(46, 58, 199, 0.16);
-  box-shadow: 0 16px 40px rgba(13, 20, 66, 0.22);
-}
-
-.modal-header {
-  background-color: #F4F6FE;
-  border-bottom: 1px solid rgba(46, 58, 199, 0.12);
-  border-radius: 16px 16px 0 0 !important;
-}
-
-.modal-title {
-  color: #0D1442;
-  font-weight: 700;
+.badge.attendify-badge-neutral {
+  background-color: var(--attendify-surface-subtle);
+  color: var(--tblr-muted);
 }
 
 #map {
   border-radius: 12px;
-  border: 1px solid rgba(46, 58, 199, 0.18);
-  box-shadow: 0 4px 16px rgba(46, 58, 199, 0.08);
+  border: 1px solid var(--tblr-border-color);
 }
 
 footer.footer {
-  border-top: 1px solid rgba(46, 58, 199, 0.10);
-  color: #646B96;
+  border-top: 1px solid var(--tblr-border-color);
+  color: var(--tblr-muted);
   padding: 1.1rem 0;
+}
+
+/* ==========================================================================
+   5. MOBILE RESPONSIVE ADMIN & GURU (<= 575.98px)
+   ========================================================================== */
+@media (max-width: 575.98px) {
+  .page-wrapper {
+    min-width: 0;
+  }
+
+  .container-xl {
+    padding-inline: 12px;
+  }
+
+  .card > .card-body {
+    padding: 0.9rem;
+  }
+
+  #filterData > .row {
+    --tblr-gutter-x: 0.5rem;
+    row-gap: 0.5rem;
+  }
+
+  #filterData > .row > .col-6,
+  #filterData > .row > .col-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  #filterData > .row > .col-10,
+  #filterData > .row > .col-2 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  #filterData > .row > .col-2 .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-responsive {
+    --scrollbar-thumb: rgb(36 70 200 / 0.55);
+    --scrollbar-track: var(--attendify-surface-subtle);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 12px;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    .table-responsive::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+    .table-responsive::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+    .table-responsive::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+  }
+
+  .table-responsive::after {
+    content: "Geser tabel ke samping \2192" / "";
+    position: sticky;
+    left: 0;
+    display: block;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--attendify-brand);
+    background-color: var(--attendify-surface-subtle);
+    border-top: 1px solid var(--tblr-border-color);
+  }
+
+  .table-responsive .table {
+    font-size: 0.8125rem;
+    margin-bottom: 0;
+  }
+
+  .table-responsive .table th,
+  .table-responsive .table td {
+    padding: 0.55rem 0.65rem;
+    white-space: nowrap;
+  }
+
+  .table-responsive .table td.attendify-empty-cell {
+    white-space: normal;
+    text-align: left !important;
+  }
+
+  .table-responsive .btn-group,
+  .table-responsive .btn {
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem auto;
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+.attendify-admin-demo-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: var(--attendify-brand-soft);
+  border: 1px solid color-mix(in srgb, var(--attendify-brand) 28%, var(--tblr-border-color));
+  border-radius: 12px;
+  color: var(--tblr-body-color);
+  padding: 0.875rem 2.75rem 0.875rem 1rem;
+}
+
+.attendify-admin-demo-alert__icon {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  color: var(--attendify-brand);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.attendify-demo-alert__title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: var(--tblr-body-color);
+}
+
+.attendify-demo-alert__desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--tblr-muted);
+}
+
+@container style(--scheme-resolved: dark) {
+  .attendify-admin-demo-alert .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
 }

@@ -1,105 +1,84 @@
 @extends('layouts.presensi')
-@section('header')
-
-    <!-- App Header -->
-    <div class="appHeader bg-primary text-light attendify-subheader">
-        <div class="left">
-            <a href="javascript:;" class="headerButton goBack">
-                <ion-icon name="chevron-back-outline"></ion-icon>
-            </a>
-        </div>
-        <div class="pageTitle">Histori Presensi</div>
-        <div class="right"></div>
-    </div>
-    <!-- * App Header -->
-@endsection
+@section('title', 'Attendify · Histori Presensi')
+@section('subpage_title', 'Histori Presensi')
 
 @section('content')
-<div class="attendify-subpage" style="margin-top: 68px">
-    <div class="card attendify-card mb-2">
-        <div class="card-body">
-            <div class="attendify-section-head">
-                <h4 class="attendify-section-title">Filter Riwayat Kehadiran</h4>
+    <div class="attendify-subpage attendify-page-stack">
+        <section class="attendify-card" aria-labelledby="filter-histori-title">
+            <header class="attendify-section-head">
+                <h2 id="filter-histori-title" class="attendify-section-title">Filter Riwayat Kehadiran</h2>
                 <p class="attendify-section-sub">Pilih periode bulan dan tahun untuk melihat rincian presensi Anda.</p>
-            </div>
-            <div class="row">
-                <div class="col-7 pr-1">
-                    <div class="form-group mb-2">
-                        <label class="attendify-field-label" for="bulan">Bulan</label>
-                        <select name="bulan" id="bulan" class="form-control attendify-input">
-                            <option value="">Bulan</option>
-                            @for ($i=1; $i<=12; $i++ ) 
-                                <option value="{{ $i }}" {{ date("m") == $i ? 'selected' : '' }}>{{ $namabulan[$i] }}</option>
-                            @endfor
-                        </select>
-                    </div>
-                </div>
-                <div class="col-5 pl-1">
-                    <div class="form-group mb-2">
-                        <label class="attendify-field-label" for="tahun">Tahun</label>
-                        <select name="tahun" id="tahun" class="form-control attendify-input">
-                            <option value="">Tahun</option>
-                            @php
-                                $tahunmulai = 2024;
-                                $tahunskrng = date("Y")
-                            @endphp
-                            @for ($tahun=$tahunmulai; $tahun<= $tahunskrng; $tahun++)
-                                <option value="{{ $tahun }}" {{ date("Y") == $tahun ? 'selected' : '' }}>{{ $tahun }}</option>
-                            @endfor
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="form-group mb-0">
-                        <button class="btn btn-primary btn-block attendify-btn-action" id="getdata">
-                            <ion-icon name="search-outline"></ion-icon> Tampilkan Histori
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+            </header>
 
-    <div class="row">
-        <div class="col" id="showhistori">
-            <div class="attendify-empty-state attendify-empty-state--tab">
-                <svg class="attendify-empty-state__svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="2" y="2" width="44" height="44" rx="14" fill="#2E3AC7" fill-opacity="0.08" />
-                    <path d="M24 11L26.1 18.9L34 21L26.1 23.1L24 31L21.9 23.1L14 21L21.9 18.9L24 11Z" fill="#2E3AC7" />
-                    <circle cx="34" cy="14" r="2.5" fill="#5AD8E6" />
-                </svg>
-                <div class="attendify-empty-state__text">
-                    <p class="attendify-empty-state__title">Siap menampilkan histori</p>
-                    <p class="attendify-empty-state__desc">Ketuk tombol <strong>Tampilkan Histori</strong> di atas untuk memuat data presensi.</p>
+            <div class="attendify-filter-grid">
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="bulan">Bulan</label>
+                    <select name="bulan" id="bulan" class="attendify-input">
+                        @for ($i = 1; $i <= 12; $i++)
+                            <option value="{{ $i }}" {{ (int) date('m') === $i ? 'selected' : '' }}>{{ $namabulan[$i] }}</option>
+                        @endfor
+                    </select>
+                </div>
+
+                <div class="attendify-field">
+                    <label class="attendify-field__label" for="tahun">Tahun</label>
+                    <select name="tahun" id="tahun" class="attendify-input">
+                        @for ($tahun = 2024; $tahun <= (int) date('Y'); $tahun++)
+                            <option value="{{ $tahun }}" {{ (int) date('Y') === $tahun ? 'selected' : '' }}>{{ $tahun }}</option>
+                        @endfor
+                    </select>
                 </div>
             </div>
-        </div>
+
+            <button type="button" class="attendify-btn attendify-btn--primary attendify-btn--block" id="getdata">
+                Tampilkan Histori
+            </button>
+        </section>
+
+        <section id="showhistori" aria-live="polite">
+            <div class="attendify-empty-state">
+                <p class="attendify-empty-state__title">Memuat histori bulan ini…</p>
+            </div>
+        </section>
     </div>
-</div>
 @endsection
 
 @push('myscript')
-<script>
-    $(function() {
-        $("#getdata").click(function(e) {
-            var bulan = $("#bulan").val();
-            var tahun = $("#tahun").val();
-            $.ajax({
-               type:'POST',
-               url:'/gethistori', 
-               data: {
-                    _token: "{{ csrf_token() }}",
-                    bulan: bulan,
-                    tahun: tahun
-               },
-               cache: false,
-               success: function(respond) {
-                    $("#showhistori").html(respond);
-               }
-            });
-        });
-    });
-</script>
+    <script>
+        (() => {
+            const bulanEl = document.getElementById('bulan');
+            const tahunEl = document.getElementById('tahun');
+            const btnEl = document.getElementById('getdata');
+            const targetEl = document.getElementById('showhistori');
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || "{{ csrf_token() }}";
+
+            async function loadHistori() {
+                btnEl.setAttribute('aria-disabled', 'true');
+                try {
+                    const res = await fetch('/gethistori', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: new URLSearchParams({
+                            bulan: bulanEl.value,
+                            tahun: tahunEl.value,
+                        }),
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    targetEl.innerHTML = await res.text();
+                } catch (_) {
+                    targetEl.innerHTML = '<div class="attendify-alert attendify-alert--error" role="alert">Gagal memuat histori presensi.</div>';
+                } finally {
+                    btnEl.removeAttribute('aria-disabled');
+                }
+            }
+
+            btnEl.addEventListener('click', loadHistori);
+            bulanEl.addEventListener('change', loadHistori);
+            tahunEl.addEventListener('change', loadHistori);
+            loadHistori();
+        })();
+    </script>
 @endpush

@@ -346,35 +346,9 @@ class PresensiController extends Controller
         }
     }
 
-    public function monitoring()
+    private function namaBulan(): array
     {
-        return view('presensi.monitoring');
-    }
-
-    public function getpresensi(Request $request)
-    {
-        $tanggal = $request->tanggal;
-        $presensi = DB::table('presensi')
-            ->select('presensi.*', 'siswa.nama_lengkap', 'siswa.nis', 'angkatan.nama_angkatan')
-            ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
-            ->join('angkatan', 'siswa.angkatan_id', '=', 'angkatan.angkatan_id')
-            ->where('tgl_presensi', $tanggal)
-            ->get();
-        return view('presensi.getpresensi', compact('presensi'));
-    }
-
-
-    public function tampilkanpeta (Request $request) {
-        $presensi_id = $request->presensi_id;
-        $presensi = DB::table('presensi')->where('presensi_id', $presensi_id)
-        ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
-        ->first();
-        return view('presensi.showmap', compact('presensi'));
-    }
-
-    public function laporan()
-    {
-        $namabulan = [
+        return [
             '',
             'Januari',
             'Februari',
@@ -387,10 +361,70 @@ class PresensiController extends Controller
             'September',
             'Oktober',
             'November',
-            'Desember'
+            'Desember',
         ];
+    }
+
+    protected function panelContext(): array
+    {
+        $isGuru = Auth::check() && Auth::user()->role === 'Guru';
+
+        return [
+            'isGuru' => $isGuru,
+            'dashboardUrl' => $isGuru ? '/guru' : '/admin',
+            'monitoringUrl' => $isGuru ? '/monitoringguru' : '/monitoring',
+            'getPresensiUrl' => $isGuru ? '/getpresensiguru' : '/getpresensi',
+            'tampilkanPetaUrl' => $isGuru ? '/tampilkanpetaguru' : '/tampilkanpeta',
+            'laporanUrl' => $isGuru ? '/laporanguru' : '/laporan',
+            'cetakLaporanUrl' => $isGuru ? '/presensi/cetaklaporanguru' : '/presensi/cetaklaporan',
+            'rekapUrl' => $isGuru ? '/rekapguru' : '/rekap',
+            'cetakRekapUrl' => $isGuru ? '/presensi/cetakrekapguru' : '/presensi/cetakrekap',
+            'izinSakitUrl' => $isGuru ? '/izinsakitguru' : '/izinsakit',
+            'approveIzinUrl' => $isGuru ? '/presensi/approveizinsakitguru' : '/presensi/approveizinsakit',
+            'batalkanIzinSuffix' => $isGuru ? '/batalkanizinsakitguru' : '/batalkanizinsakit',
+        ];
+    }
+
+    public function monitoring()
+    {
+        $panel = $this->panelContext();
+        return view('presensi.monitoring', compact('panel'));
+    }
+
+    public function getpresensi(Request $request)
+    {
+        $tanggal = $request->tanggal;
+        $panel = $this->panelContext();
+        $presensi = DB::table('presensi')
+            ->select('presensi.*', 'siswa.nama_lengkap', 'siswa.nis', 'angkatan.nama_angkatan')
+            ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
+            ->leftJoin('angkatan', 'siswa.angkatan_id', '=', 'angkatan.angkatan_id')
+            ->where('tgl_presensi', $tanggal)
+            ->orderBy('presensi.jam_in', 'asc')
+            ->get();
+        return view('presensi.getpresensi', compact('presensi', 'panel'));
+    }
+
+    public function tampilkanpeta(Request $request)
+    {
+        $presensi_id = $request->presensi_id;
+        $presensi = DB::table('presensi')->where('presensi_id', $presensi_id)
+            ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
+            ->first();
+        return view('presensi.showmap', [
+            'presensi' => $presensi,
+            'sekolah_lat' => config('presensi.sekolah_lat'),
+            'sekolah_lng' => config('presensi.sekolah_lng'),
+            'radius_m' => config('presensi.radius_m'),
+        ]);
+    }
+
+    public function laporan()
+    {
+        $namabulan = $this->namaBulan();
         $siswa = DB::table('siswa')->orderBy('nama_lengkap')->get();
-        return view('presensi.laporan',compact('namabulan', 'siswa'));
+        $panel = $this->panelContext();
+        return view('presensi.laporan', compact('namabulan', 'siswa', 'panel'));
     }
 
     public function cetaklaporan(Request $request)
@@ -404,24 +438,10 @@ class PresensiController extends Controller
         if (empty($nis)) {
             return Redirect::back()->with('error', 'Siswa harus dipilih terlebih dahulu');
         }
-        $namabulan = [
-            '',
-            'Januari',
-            'Februari',
-            'Maret',
-            'April',
-            'Mei',
-            'Juni',
-            'Juli',
-            'Agustus',
-            'September',
-            'Oktober',
-            'November',
-            'Desember'
-        ];
+        $namabulan = $this->namaBulan();
         $siswa = DB::table('siswa')->where('nis', $nis)
-        ->join('angkatan', 'siswa.angkatan_id', '=', 'angkatan.angkatan_id')
-        ->first();
+            ->join('angkatan', 'siswa.angkatan_id', '=', 'angkatan.angkatan_id')
+            ->first();
         if (!$siswa) {
             return Redirect::back()->with('error', 'Data siswa tidak ditemukan');
         }
@@ -443,47 +463,21 @@ class PresensiController extends Controller
 
     public function rekap()
     {
-        $namabulan = [
-            '',
-            'Januari',
-            'Februari',
-            'Maret',
-            'April',
-            'Mei',
-            'Juni',
-            'Juli',
-            'Agustus',
-            'September',
-            'Oktober',
-            'November',
-            'Desember'
-        ];
-        return view('presensi.rekap',compact('namabulan' ));
+        $namabulan = $this->namaBulan();
+        $panel = $this->panelContext();
+        return view('presensi.rekap', compact('namabulan', 'panel'));
     }
 
-    public function cetakrekap (Request $request) {
+    public function cetakrekap(Request $request)
+    {
         $bulan = (int) $request->bulan;
         $tahun = (int) $request->tahun;
         if ($bulan < 1 || $bulan > 12 || $tahun < 2000 || $tahun > 2100) {
             return Redirect::back()->with('error', 'Bulan atau tahun tidak valid');
         }
-        $namabulan = [
-            '',
-            'Januari',
-            'Februari',
-            'Maret',
-            'April',
-            'Mei',
-            'Juni',
-            'Juli',
-            'Agustus',
-            'September',
-            'Oktober',
-            'November',
-            'Desember'
-        ];
+        $namabulan = $this->namaBulan();
         $rekap = DB::table('presensi')
-        ->selectRaw('
+            ->selectRaw('
                 siswa.nis,
                 nama_lengkap,
                 MAX(IF(DAY(tgl_presensi) = 1, CONCAT(jam_in, "-", IFNULL(jam_out, "00:00:00")),"")) as tgl_1,
@@ -517,11 +511,11 @@ class PresensiController extends Controller
                 MAX(IF(DAY(tgl_presensi) = 29, CONCAT(jam_in, "-", IFNULL(jam_out, "00:00:00")),"")) as tgl_29,
                 MAX(IF(DAY(tgl_presensi) = 30, CONCAT(jam_in, "-", IFNULL(jam_out, "00:00:00")),"")) as tgl_30,
                 MAX(IF(DAY(tgl_presensi) = 31, CONCAT(jam_in, "-", IFNULL(jam_out, "00:00:00")),"")) as tgl_31')
-        ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
-        ->whereMonth('tgl_presensi', $bulan)
-        ->whereYear('tgl_presensi', $tahun)
-        ->groupByRaw('siswa.nis,nama_lengkap')
-        ->get();
+            ->join('siswa', 'presensi.siswa_id', '=', 'siswa.siswa_id')
+            ->whereMonth('tgl_presensi', $bulan)
+            ->whereYear('tgl_presensi', $tahun)
+            ->groupByRaw('siswa.nis,nama_lengkap')
+            ->get();
 
         if (isset($_POST['exportexcel'])) {
             $time = date("d-M-Y H:i:s");
@@ -529,19 +523,13 @@ class PresensiController extends Controller
             header("Content-Disposition: attachment; filename=Rekap Presensi " . $time . ".xls");
         }
 
-        return view ('presensi.cetakrekap',compact('bulan','tahun','namabulan','rekap'));
-
+        return view('presensi.cetakrekap', compact('bulan', 'tahun', 'namabulan', 'rekap'));
     }
 
-    public function izinsakit (Request $request)
+    public function izinsakit(Request $request)
     {
-        // $izinsakit = DB::table('izin')
-        // ->join('siswa', 'izin.siswa_id', '=', 'siswa.siswa_id')
-        // ->orderBy('tgl_izin', 'desc')
-        // ->get();
-
         $query = Izin::query();
-        $query->select('izin_id', 'tgl_izin', 'izin.siswa_id', 'nama_lengkap', 'kelas', 'status', 'status_approved', 'keterangan');
+        $query->select('izin_id', 'tgl_izin', 'izin.siswa_id', 'nis', 'nama_lengkap', 'kelas', 'status', 'status_approved', 'keterangan');
         $query->join('siswa', 'izin.siswa_id', '=', 'siswa.siswa_id');
 
         if (!empty($request->dari) && !empty($request->sampai)) {
@@ -560,7 +548,8 @@ class PresensiController extends Controller
         $query->orderBy('tgl_izin', 'desc');
         $izinsakit = $query->paginate(10);
         $izinsakit->appends($request->all());
-        return view('presensi.izinsakit', compact('izinsakit'));
+        $panel = $this->panelContext();
+        return view('presensi.izinsakit', compact('izinsakit', 'panel'));
     }
 
     public function approveizinsakit(Request $request)

@@ -18,6 +18,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'username',
+        'nama_lengkap',
         'password',
         'role',
         'remember_token',
@@ -42,5 +43,38 @@ class User extends Authenticatable
     public function guru()
     {
         return $this->hasOne(Guru::class, 'user_id', 'user_id');
+    }
+
+    public function displayName(): string
+    {
+        if (! empty($this->nama_lengkap)) {
+            return $this->nama_lengkap;
+        }
+        if ($this->role === 'Siswa' && $this->siswa?->nama_lengkap) {
+            return $this->siswa->nama_lengkap;
+        }
+        if ($this->role === 'Guru' && $this->guru?->nama_lengkap) {
+            return $this->guru->nama_lengkap;
+        }
+
+        return ucfirst($this->username ?: $this->role);
+    }
+
+    public function initials(): string
+    {
+        return static::initialsFromName($this->displayName(), 'AD');
+    }
+
+    public static function initialsFromName(?string $name, string $fallback = 'SW'): string
+    {
+        $words = preg_split('/\s+/u', trim((string) $name), -1, PREG_SPLIT_NO_EMPTY);
+        if (!$words) {
+            return $fallback;
+        }
+        if (count($words) === 1) {
+            return mb_strtoupper(mb_substr($words[0], 0, 2));
+        }
+
+        return mb_strtoupper(mb_substr($words[0], 0, 1) . mb_substr($words[1], 0, 1));
     }
 }

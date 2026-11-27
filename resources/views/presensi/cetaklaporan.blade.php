@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Attendify — Laporan Presensi Siswa</title>
+    <title>Attendify · Laporan Presensi Siswa</title>
 
     <!-- Normalize or reset CSS with your favorite library -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/7.0.0/normalize.min.css">
@@ -69,11 +69,12 @@
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
-        .badge.bg-primary { background: #2E3AC7; color: #fff; }
-        .badge.bg-danger { background: #F7A8D8; color: #0D1442; }
-        .badge.bg-info { background: #5AD8E6; color: #0D1442; }
-        .badge.bg-warning { background: #FFC94D; color: #0D1442; }
-        .badge.bg-secondary { background: #E9ECF5; color: #1E2A78; }
+        .badge.bg-primary { background: #15803d; color: #fff; }
+        .badge.bg-success { background: #15803d; color: #fff; }
+        .badge.bg-danger { background: #b91c1c; color: #fff; }
+        .badge.bg-info { background: #0369a1; color: #fff; }
+        .badge.bg-warning { background: #fef3c7; color: #b45309; }
+        .badge.bg-secondary { background: #eef2ff; color: #2446c8; }
     </style>
 </head>
 
@@ -174,28 +175,35 @@
             </tr>
             @foreach ($presensi as $d)
                 @php
-                    $path_in = Storage::url('public/uploads/absensi/' . $d->foto_in);
-                    $path_out = Storage::url('public/uploads/absensi/' . $d->foto_out);
-                    $jamterlambat = selisih('07:00:00', $d->jam_in);
-
+                    $path_in = !empty($d->foto_in) ? Storage::url('public/uploads/absensi/' . $d->foto_in) : null;
+                    $path_out = !empty($d->foto_out) ? Storage::url('public/uploads/absensi/' . $d->foto_out) : null;
+                    $jamterlambat = !empty($d->jam_in) ? selisih('07:00:00', $d->jam_in) : '';
                 @endphp
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ date('d-m-Y', strtotime($d->tgl_presensi)) }}</td>
-                    <td>{{ $d->jam_in }}</td>
-                    <td><img src="{{ $path_in }}" class="foto" alt="Foto Masuk"></td>
-                    <td>{!! $d->jam_out != null ? $d->jam_out : '<span class="badge bg-danger">Belum Absen</span>' !!}</td>
-                    <td> @if ($d->jam_out != null)
-                        <img src="{{ $path_out }}" class="foto" alt="Foto Keluar">
-                    @else
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                class="icon icon-tabler icons-tabler-outline icon-tabler-hourglass-high">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M6.5 7h11" />
-                                <path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z" />
-                                <path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z" />
-                            </svg>
+                    <td>{{ $d->jam_in ?? '—' }}</td>
+                    <td>
+                        @if ($path_in)
+                            <img src="{{ $path_in }}" class="foto" alt="Foto Masuk">
+                        @else
+                            —
+                        @endif
+                    </td>
+                    <td>
+                        @if ($d->jam_out != null)
+                            {{ $d->jam_out }}
+                        @elseif (in_array($d->status, ['hadir', 'terlambat']))
+                            <span class="badge bg-danger">Belum Pulang</span>
+                        @else
+                            —
+                        @endif
+                    </td>
+                    <td>
+                        @if ($path_out)
+                            <img src="{{ $path_out }}" class="foto" alt="Foto Keluar">
+                        @else
+                            —
                         @endif
                     </td>
                     <td>

@@ -16,8 +16,10 @@ class Kernel extends ConsoleKernel
         $schedule->call(function () {
             app(\App\Http\Controllers\PresensiController::class)->generateAlpha();
         })->dailyAt('23:45'); // Jalan setiap jam 23:59
-        
-        // $schedule->command('inspire')->hourly();
+
+        if (config('app.demo_mode')) {
+            $schedule->command('demo:reset')->dailyAt('02:00')->withoutOverlapping();
+        }
     }
 
     /**
