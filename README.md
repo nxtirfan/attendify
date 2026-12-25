@@ -1,59 +1,63 @@
 # Attendify
 
-Attendify: Sistem Presensi Berbasis GPS dan Selfie. Aplikasi web Laravel untuk lingkungan pendidikan dengan peran Administrator, Guru, dan Siswa.
+Cloud-deployed GPS & selfie attendance platform for schools with **Admin**, **Teacher**, and **Student** roles. Successor to the archived [PresensiGPS](https://github.com/nxtirfan/presensi-gps-selfie) repository, rebuilt with canonical migrations, leave-approval workflows, map monitoring, and automated daily absence scheduling.
 
-Attendify merupakan kelanjutan pengembangan dari [PresensiGPS](https://github.com/nxtirfan/presensi-gps-selfie), sistem presensi berbasis GPS dan foto selfie.
+**Live demo:** [https://attendify-app.xyz](https://attendify-app.xyz)
 
-## Fitur
+## Features
 
-- Login menggunakan username atau NIS dengan tiga peran: Admin, Guru, Siswa.
-- CRUD siswa dan angkatan.
-- Presensi masuk/pulang dengan koordinat GPS dan foto selfie.
-- Validasi jarak terhadap titik lokasi presensi.
-- Riwayat presensi per bulan.
-- Pengajuan dan approval izin/sakit.
-- Monitoring presensi pada peta.
-- Laporan dan rekap presensi.
-- Alpha (absen tanpa keterangan) dihitung otomatis oleh scheduler harian.
+- Role-based login (username or NIS) for **Admin**, **Teacher**, and **Student**.
+- Student and cohort CRUD management.
+- GPS & selfie check-in / check-out with configurable geofence radius validation.
+- Monthly attendance history, leave/sick request submission, and approval workflow.
+- Live map monitoring (Leaflet / OpenStreetMap) and printable attendance recaps.
+- Automated daily absence (*alpha*) marking via Laravel Scheduler.
 
-## Teknologi
+## Production Architecture (AWS)
 
-| Komponen | Keterangan |
+Deployed in **`ap-southeast-2` (Sydney)** with zero public SSH exposure:
+
+- **Compute:** Amazon EC2 `t3.micro` (Amazon Linux 2023), Elastic IP, IAM Role.
+- **Networking & TLS:** Security Group restricted strictly to ports `80` and `443` behind Nginx + Let's Encrypt TLS (`attendify-app.xyz`).
+- **Runtime & Database:** PHP-FPM (Laravel 10) + MariaDB 10.5.
+- **Backups & Ops:** Automated `mysqldump` backups to Amazon S3, 20 GB EBS volume snapshots, CloudWatch CPU/memory monitoring across 4 log groups, and remote administration via **AWS Systems Manager (SSM)**.
+
+## Tech Stack
+
+| Layer | Stack |
 | --- | --- |
 | Backend | PHP 8.1+, Laravel 10 |
-| Database | MySQL |
-| Frontend | Blade, Bootstrap/Tabler, jQuery, Leaflet/OpenStreetMap |
-| Kamera | WebcamJS |
+| Database | MariaDB 10.5 / MySQL |
+| Frontend | Blade, Bootstrap / Tabler, jQuery, Leaflet, WebcamJS |
 | Build | Vite 5 |
+| Cloud / Ops | AWS EC2, S3, EBS, CloudWatch, SSM, Nginx, Let's Encrypt |
 
-## Menjalankan di lokal
+## Local Setup
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-# sesuaikan DB_DATABASE, DB_USERNAME, DB_PASSWORD pada .env
+# Configure DB_DATABASE, DB_USERNAME, DB_PASSWORD in .env
 php artisan migrate --seed
 php artisan serve
 ```
 
-Catatan: struktur database dibangun sepenuhnya oleh migration kanonik di `database/migrations/`; panduan migrate, seed, dan backup ada di `docs/panduan/`.
+Database schema is managed by canonical migrations under `database/migrations/`. Deployment, database, and backup guides live in `docs/panduan/`.
 
-## Struktur dokumentasi
+## Documentation Layout
 
-- `docs/laporan/`: laporan proyek Attendify versi terbaru (Kelompok 9).
-- `docs/arsip/`: laporan lama PresensiGPS, ERD, dan screenshot historis.
-- `docs/audit/`: audit repository, keamanan, dan rencana AWS.
-- `docs/plan/`: rencana rebranding dan checklist deployment.
-- `docs/panduan/`: panduan database, setup AWS, dan uji live.
+- `docs/laporan/` — Latest Attendify project report (Team 9).
+- `docs/arsip/` — Legacy PresensiGPS report, ERD, and historical screenshots.
+- `docs/audit/` — Security audit, repo audit, and AWS architecture plan.
+- `docs/plan/` — Rebranding plan and deployment checklist.
+- `docs/panduan/` — Database, AWS setup, and live testing guides.
 
-## Tim
+## Team (Kelompok 9, SSD-24)
 
-Kelompok 9, kelas SSD-24:
-
-| Anggota | NIM | Peran |
+| Member | NIM | Role |
 | --- | --- | --- |
-| M Irfan Al Hakim | 2404220023 | Ketua, Cloud/DevOps |
+| M Irfan Al Hakim | 2404220023 | Team Lead, Cloud / DevOps |
 | Isa Fitri Ulul Firdaus | 2404220033 | Backend |
 | Febriana Dwi Rahayu | 2404220042 | Database |
-| Riski Cahya Alfiansyah | 2404220019 | Frontend & Dokumentasi |
+| Riski Cahya Alfiansyah | 2404220019 | Frontend & Documentation |
